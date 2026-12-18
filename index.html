@@ -41,13 +41,12 @@
         <a class="btn btn--primary" href="#work">See the work</a>
         <a class="btn" href="resume/">Read the resume</a>
       </div>
-      <div class="replay" hidden>
-        <button type="button" class="replay__play" aria-label="Play the replay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-        <span class="replay__clock">17:30</span>
-        <input type="range" min="0" max="225" value="70" step="1" aria-label="Time of day, 14 December 2026">
-        <span class="replay__count"><b>5,117</b> buses on the road</span>
-      </div>
       <p class="hero__note">Real positions, 14 December 2026. 1,300 buses drawn.</p>
+      <div class="clock" hidden>
+        <button type="button" class="clock__time" aria-label="Pause the buses">17:30</button>
+        <p class="clock__count"><b>5,117</b> buses on the road</p>
+        <p class="clock__hint"></p>
+      </div>
     </div>
   </section>
 

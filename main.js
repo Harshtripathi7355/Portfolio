@@ -3,11 +3,11 @@
   const hero = document.querySelector('.hero');
   const canvas = hero.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  const bar = hero.querySelector('.replay');
-  const range = bar.querySelector('input');
-  const play = bar.querySelector('button');
-  const clock = bar.querySelector('.replay__clock');
-  const count = bar.querySelector('.replay__count b');
+  const map = hero.querySelector('.map');
+  const box = hero.querySelector('.clock');
+  const clock = box.querySelector('.clock__time');
+  const count = box.querySelector('.clock__count b');
+  const hint = box.querySelector('.clock__hint');
 
   let meta, X, Y;
   try {
@@ -29,7 +29,7 @@
   const { n, frames } = meta;
   const last = frames - 1;
   const SPEED = 3.2; // recorded steps per second
-  let t = 70, playing = false, visible = true, raf = 0, prev = 0, size = 0, dpr = 1, color = '';
+  let t = 70, playing = false, held = false, visible = true, raf = 0, prev = 0, size = 0, dpr = 1, color = '';
 
   const readColor = () => { color = getComputedStyle(canvas).color; };
   const resize = () => {
@@ -65,17 +65,15 @@
     const label = `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
     const on = meta.onRoad[Math.round(t)].toLocaleString('en-IN');
     if (clock.textContent !== label) {
-      clock.textContent = label;
+      // one fixed-width cell per character, so the time does not wobble as it runs
+      clock.replaceChildren(...[...label].map((ch) => Object.assign(document.createElement('span'), { textContent: ch })));
       count.textContent = on;
-      range.value = t;
-      range.style.setProperty('--at', `${(t / last) * 100}%`);
-      range.setAttribute('aria-valuetext', `${label}, ${on} buses on the road`);
     }
   };
 
   const loop = (now) => {
     raf = 0;
-    if (!playing || !visible || document.hidden) { prev = 0; return; }
+    if (!playing || held || !visible || document.hidden) { prev = 0; return; }
     if (prev) t += (Math.min(now - prev, 100) / 1000) * SPEED;
     prev = now;
     if (t >= last) t = 0;
@@ -85,14 +83,34 @@
   const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
   const setPlaying = (on) => {
     playing = on;
-    play.setAttribute('aria-label', on ? 'Pause the replay' : 'Play the replay');
-    play.classList.toggle('is-playing', on);
+    clock.setAttribute('aria-label', on ? 'Pause the buses' : 'Run the buses');
+    hint.textContent = on ? 'Click the time to stop. Drag the map to change it.' : 'Stopped. Click the time to run.';
     wake();
   };
 
-  range.max = last;
-  range.addEventListener('input', () => { setPlaying(false); t = +range.value; draw(); });
-  play.addEventListener('click', () => setPlaying(!playing));
+  const seek = (to) => { t = Math.max(0, Math.min(last, to)); draw(); };
+  clock.addEventListener('click', () => setPlaying(!playing));
+  clock.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; // ten minutes
+    if (step) { e.preventDefault(); seek(t + step); }
+  });
+
+  // Holding the map holds the city still; dragging across it moves the time.
+  let from = null;
+  map.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    from = { x: e.clientX, t };
+    held = true;
+    map.classList.add('is-held');
+    map.setPointerCapture(e.pointerId);
+  });
+  map.addEventListener('pointermove', (e) => {
+    if (from) seek(from.t + ((e.clientX - from.x) / innerWidth) * last);
+  });
+  const release = () => { from = null; held = false; map.classList.remove('is-held'); wake(); };
+  map.addEventListener('pointerup', release);
+  map.addEventListener('pointercancel', release);
+
   addEventListener('themechange', () => { readColor(); draw(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColor(); draw(); });
   document.addEventListener('visibilitychange', wake);
@@ -100,7 +118,7 @@
   new ResizeObserver(resize).observe(canvas);
 
   readColor();
-  bar.hidden = false;
+  box.hidden = false;
   resize();
   setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 })();
