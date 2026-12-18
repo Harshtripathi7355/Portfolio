@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harsh Tripathi, Data Engineer</title>
-<meta name="description" content="Harsh Tripathi is a data engineer in Delhi, building pipelines that turn public data on buses, crop prices and air quality into answers.">
+<meta name="description" content="Harsh Tripathi is a data engineer in Delhi. See his projects on bus, crop price and air-quality data.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="theme.js"></script>
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -15,171 +15,115 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="nav">
   <div class="container nav__in">
     <a class="wordmark" href="./">Harsh Tripathi</a>
     <nav aria-label="Primary">
       <ul class="nav__links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#rules">Rules</a></li>
-        <li><a href="#stack">Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="resume/">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
     <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden><span class="theme__knob"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button>
   </div>
 </header>
-
 <main id="main">
   <section class="hero">
     <div class="map"><div class="map__roads" role="img" aria-label="Map of Delhi’s roads, drawn only from bus GPS positions"></div><canvas aria-hidden="true"></canvas></div>
     <div class="container hero__in">
       <h1>Delhi, drawn by its own buses</h1>
-      <p class="hero__line">I’m Harsh Tripathi, a data engineer. I recorded the city’s live GPS feed, and it drew this map.</p>
+      <p class="hero__line">Hi, I’m Harsh Tripathi, a data engineer. I saved the live GPS data of Delhi’s buses, and it drew this map.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#work">See the work</a>
-        <a class="btn" href="resume/">Read the resume</a>
+        <a class="btn btn--primary" href="#projects">See my projects</a>
+        <a class="btn" href="resume/">Read my resume</a>
       </div>
-      <p class="hero__note">Real positions, 14 December 2026. 1,300 buses drawn.</p>
+      <p class="hero__note">Real bus positions from 14 December 2026. 1,300 buses shown.</p>
       <div class="clock" hidden>
-        <button type="button" class="clock__time" aria-label="Pause the buses">17:30</button>
+        <button type="button" class="clock__time" aria-label="Pause the buses"></button>
         <p class="clock__count"><b>5,117</b> buses on the road</p>
         <p class="clock__hint"></p>
       </div>
     </div>
   </section>
 
-  <section id="work" class="bus">
-    <div class="container bus__in">
-      <h2>You wait 1.96 times as long as you should</h2>
-      <div class="bus__text">
-        <p>The same buses, evenly spaced, would halve the wait. They bunch up instead. Measured over 693,013 gaps in 36.5 hours of recording.</p>
-        <p class="tools">Kafka, Spark Streaming, dbt, DuckDB, Docker</p>
-        <a class="btn" href="https://github.com/Harshtripathi7355/Delhi-Bus-Reliability">Delhi Bus Reliability on GitHub</a>
-      </div>
-      <figure class="gaps">
-        <div class="gaps__bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <figcaption><span><b>10.9%</b> of gaps under 2 minutes</span><span><b>61.9%</b> in between</span><span><b>27.2%</b> over half an hour</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="mandi">
+  <section id="projects" class="projects">
     <div class="container">
-      <div class="duo">
-        <h2>Where does this crop sell for more?</h2>
-        <div>
-          <p>India’s daily price API forgets yesterday. Mandi Pulse holds 1,082 days: 3.84 million rows, with 7,309 market spellings matched to 4,223 markets.</p>
-          <p class="tools">dbt, DuckDB, Airflow, rapidfuzz, Streamlit</p>
-        </div>
+      <div class="head">
+        <h2>Projects</h2>
+        <p>Four projects, all built on real data. Open one to see the problem, how it works and what I found.</p>
       </div>
-      <div class="trade">
-        <form hidden><fieldset><legend class="visually-hidden">Crop</legend>
-          <label><input type="radio" name="crop" value="Wheat" checked><span>Wheat</span></label>
-          <label><input type="radio" name="crop" value="Cotton"><span>Cotton</span></label>
-          <label><input type="radio" name="crop" value="Mustard"><span>Mustard</span></label>
-          <label><input type="radio" name="crop" value="Maize"><span>Maize</span></label>
-          <label><input type="radio" name="crop" value="Onion"><span>Onion</span></label>
-        </fieldset></form>
-        <div class="trade__row" aria-live="polite">
-          <p class="trade__end"><span data-f="from">Shujalpur</span><b data-f="own">₹2,786</b></p>
-          <p class="trade__road"><span data-f="km">49.4 km</span><i aria-hidden="true"></i></p>
-          <p class="trade__end"><span data-f="to">Ichhawar</span><b data-f="best">₹3,320</b></p>
-        </div>
-        <p class="trade__sum"><b><span data-f="gain">₹499</span> more a quintal</b> for <span data-f="crop">wheat</span>, after an estimated <span data-f="cost">₹34.58</span> of transport. Prices of <span data-f="date">17 Dec 2026</span>.</p>
+      <div class="cards">
+      <article class="card">
+        <div class="card__pic"><div class="card__chart"><div class="stop" role="img" aria-label="22 buses at Rajeev Nagar between 4 PM and 9 PM. Most come in groups, and one gap lasts 64 minutes."><i style="--x:0.0450"></i><i class="close" style="--x:0.0513"></i><i style="--x:0.1307"></i><i style="--x:0.2393"></i><i class="close" style="--x:0.2400"></i><i class="close" style="--x:0.2420"></i><i style="--x:0.2700"></i><i style="--x:0.2990"></i><i class="close" style="--x:0.3037"></i><i class="close" style="--x:0.3067"></i><i class="close" style="--x:0.3077"></i><i style="--x:0.3470"></i><i class="close" style="--x:0.3520"></i><i class="close" style="--x:0.3583"></i><i style="--x:0.5733"></i><i class="close" style="--x:0.5773"></i><i class="close" style="--x:0.5810"></i><i style="--x:0.7277"></i><i class="close" style="--x:0.7363"></i><i style="--x:0.7530"></i><i class="close" style="--x:0.7610"></i><i style="--x:0.9340"></i><span class="stop__gap" style="--from:.3583;--to:.5733">64 min, no bus</span></div><p class="ticks" aria-hidden="true"><span>4 PM</span><span>5 PM</span><span>6 PM</span><span>7 PM</span><span>8 PM</span><span>9 PM</span></p></div><p class="card__note">22 buses at one stop, one evening. Orange means right behind another bus.</p></div>
+        <p class="card__kind">Live data pipeline</p>
+        <h3><a href="projects/delhi-bus/">Delhi Bus Reliability</a></h3>
+        <p class="card__line">Delhi’s buses come in groups. I measured how much longer that makes people wait.</p>
+        <p class="card__tools">Kafka, Spark Streaming, dbt, DuckDB</p>
+        <p class="card__go"><span class="card__open" aria-hidden="true">Open project</span><a class="card__code" href="https://github.com/Harshtripathi7355/Delhi-Bus-Reliability" aria-label="Delhi Bus Reliability code on GitHub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Code</a></p>
+      </article>
+      <article class="card">
+        <div class="card__pic"><div class="card__chart"><div class="bars"><p><span>Shujalpur</span><b>₹2,786</b></p><i style="--v:.839"></i><p><span>Ichhawar, 49 km away</span><b>₹3,320</b></p><i class="hot" style="--v:1"></i></div></div><p class="card__note">Wheat price for 100 kg, 17 December 2026</p></div>
+        <p class="card__kind">Crop price pipeline</p>
+        <h3><a href="projects/mandi-pulse/">Mandi Pulse</a></h3>
+        <p class="card__line">Shows farmers which nearby market pays more for their crop.</p>
+        <p class="card__tools">dbt, DuckDB, Airflow, Python</p>
+        <p class="card__go"><span class="card__open" aria-hidden="true">Open project</span><a class="card__code" href="https://github.com/Harshtripathi7355/mandi-pulse" aria-label="Mandi Pulse code on GitHub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Code</a></p>
+      </article>
+      <article class="card">
+        <div class="card__pic"><div class="card__chart"><svg viewBox="0 0 1440 340" preserveAspectRatio="none" role="img" aria-label="The Pusa sensor stays at exactly 43.9 from 28 to 31 August 2024, while the middle value for the city moves between 9 and 59"><rect class="flag" x="395" y="0" width="670" height="340"/><path class="g" d="M0 340.0H1440"/><path class="g" d="M0 185.5H1440"/><path class="g" d="M0 30.9H1440"/><path class="city" d="M5 272.0L15 303.8L25 306.0L35 285.9L45 278.2L55 273.5L65 274.8L75 272.0L85 275.7L95 277.9L105 281.6L115 288.1L125 297.3L135 302.9L145 308.2L155 300.1L165 295.8L175 299.8L185 293.3L195 285.0L205 267.7L215 267.1L225 262.7L235 262.7L245 258.7L255 259.6L265 256.5L275 258.4L285 298.9L295 306.0L305 302.9L315 291.2L325 276.9L335 279.7L345 276.0L355 272.0L365 271.4L375 268.9L385 271.4L395 272.3L405 272.6L415 275.1L425 289.6L435 288.1L445 276.6L455 265.8L465 260.3L475 257.8L485 255.3L495 264.3L505 273.9L515 289.3L525 302.9L535 312.2L545 310.6L555 310.6L565 296.7L575 286.2L585 284.4L595 281.0L605 256.5L615 238.0L625 240.2L635 257.8L645 281.0L655 278.5L665 263.3L675 238.0L685 217.0L695 204.6L705 199.4L715 179.3L725 166.9L735 172.2L745 182.1L755 189.2L765 182.7L775 182.1L785 166.6L795 158.3L805 166.9L815 210.2L825 237.1L835 248.5L845 241.7L855 255.3L865 252.2L875 243.3L885 238.0L895 220.1L905 234.0L915 228.7L925 214.8L935 204.0L945 204.0L955 200.9L965 221.0L975 234.9L985 244.2L995 247.3L1005 232.4L1015 232.1L1025 232.4L1035 213.0L1045 200.9L1055 200.6L1065 199.4L1075 219.5L1085 232.7L1095 249.7L1105 253.8L1115 262.7L1125 253.5L1135 244.2L1145 234.9L1155 221.6L1165 192.3L1175 170.0L1185 176.2L1195 182.4L1205 195.0L1215 198.7L1225 207.1L1235 216.7L1245 213.3L1255 219.8L1265 225.6L1275 217.0L1285 214.5L1295 213.3L1305 215.4L1315 219.5L1325 222.9L1335 221.0L1345 219.5L1355 232.4L1365 231.8L1375 234.3L1385 236.8L1395 228.7L1405 198.7L1415 182.4L1425 179.3L1435 197.8"/><path class="pusa" d="M5 323.0L15 229.0L25 83.5L35 12.4L45 256.2M75 338.1L85 234.9L95 136.0L105 57.8L115 89.9L125 184.5L135 312.8L145 321.8L155 323.0L165 256.2L175 303.2L185 326.1M215 332.0L225 320.5L235 257.8L245 308.8L255 307.9L265 299.5L275 309.4L285 333.2L295 336.9L305 330.1L315 305.7L325 313.1L335 287.1L345 241.7L355 203.4L365 227.8L375 240.8L385 196.6L395 203.1L405 204.3L415 204.3L425 204.3L435 204.3L445 204.3L455 204.3L465 204.3L475 204.3L485 204.3L495 204.3L505 204.3L515 204.3L525 204.3L535 204.3L545 204.3L555 204.3L565 204.3L575 204.3L585 204.3L595 204.3L605 204.3L615 204.3L625 204.3L635 204.3L645 204.3L655 204.3L665 204.3L675 204.3L685 204.3L695 204.3L705 204.3L715 204.3L725 204.3L735 204.3L745 204.3L755 204.3L765 204.3L775 204.3L785 204.3L795 204.3L805 204.3L815 204.3L825 204.3L835 204.3L845 204.3L855 204.3L865 204.3L875 204.3L885 204.3L895 204.3L905 204.3L915 204.3L925 204.3L935 204.3L945 204.3L955 204.3L965 204.3L975 204.3L985 204.3L995 204.3L1005 204.3L1015 204.3L1025 204.3L1035 204.3L1045 204.3L1055 204.3L1065 262.7L1075 266.4L1085 146.2L1095 140.9L1105 200.3L1115 225.9L1125 271.7L1135 234.9L1145 232.7L1155 245.1L1165 250.7L1175 244.5L1185 249.1L1195 252.5L1205 266.4L1215 259.9L1225 265.2L1235 270.8L1245 269.5L1255 262.1L1265 259.9L1275 259.6L1285 247.9L1295 251.6L1305 191.0L1315 160.4L1325 151.8L1335 154.2L1345 188.5L1355 242.0L1365 197.8L1375 206.8L1385 255.3L1395 251.9L1405 260.6L1415 261.5L1425 266.1L1435 248.2"/></svg></div><p class="card__note">One sensor stuck at 43.9 for 67 hours</p></div>
+        <p class="card__kind">Data quality checks</p>
+        <h3><a href="projects/airtrust/">AirTrust</a></h3>
+        <p class="card__line">Finds air-quality sensors in Delhi that are giving wrong readings.</p>
+        <p class="card__tools">PySpark, Delta Lake, Great Expectations, DuckDB</p>
+        <p class="card__go"><span class="card__open" aria-hidden="true">Open project</span><a class="card__code" href="https://github.com/Harshtripathi7355/AQI-Trust-Index" aria-label="AirTrust code on GitHub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Code</a></p>
+      </article>
+      <article class="card">
+        <div class="card__pic"><div class="card__chart"><div class="bars"><p><span>Common method (AutoGM)</span><b>40%</b></p><i style="--v:.4"></i><p><span>FedGuard</span><b>0.4%</b></p><i class="hot" style="--v:.004"></i></div></div><p class="card__note">Honest computers ignored, lower is better</p></div>
+        <p class="card__kind">Private machine learning</p>
+        <h3><a href="projects/fedguard/">FedGuard</a></h3>
+        <p class="card__line">Lets computers learn to spot network attacks together, without sharing private data.</p>
+        <p class="card__tools">PyTorch, Opacus, Flower, Python</p>
+        <p class="card__go"><span class="card__open" aria-hidden="true">Open project</span><a class="card__code" href="https://github.com/mayanksharma7804/FedGuard01" aria-label="FedGuard code on GitHub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Code</a></p>
+      </article>
       </div>
-      <a class="btn" href="https://github.com/Harshtripathi7355/mandi-pulse">Mandi Pulse on GitHub</a>
     </div>
   </section>
 
-  <section class="air">
-    <div class="container">
-      <div class="duo">
-        <h2>This sensor said 43.9 for 67 hours</h2>
-        <div>
-          <p>The rest of Delhi kept moving. AirTrust checks 93.4 million readings from 62 stations and flags the ones no one should trust.</p>
-          <p class="tools">PySpark, Delta Lake, Great Expectations, DuckDB</p>
-        </div>
+  <section id="about" class="about">
+    <div class="container about__in">
+      <div class="about__me">
+        <h2>About me</h2>
+        <p>I am a final-year computer science student. I like taking messy public data and turning it into something people can trust and use.</p>
+        <dl>
+          <div><dt>Degree</dt><dd>B.Tech, Computer Science, CGPA 7.81</dd></div>
+          <div><dt>College</dt><dd>Ajay Kumar Garg Engineering College, Ghaziabad</dd></div>
+          <div><dt>Years</dt><dd>October 2023 to May 2027</dd></div>
+          <div><dt>Courses</dt><dd>Python Programming (Infosys), Full-Stack Web Development (Udemy), Artificial Intelligence (PBEL)</dd></div>
+        </dl>
       </div>
-      <figure class="chart">
-        <p class="chart__key"><span class="k k--pusa">Pusa station</span><span class="k k--city">City median</span><span class="k k--flag">Flagged as stuck</span></p>
-        <div class="plot"><svg viewBox="0 0 1440 340" preserveAspectRatio="none" role="img" aria-label="Pusa holds at exactly 43.9 from 28 to 31 August 2024 while the city median moves between 9 and 59"><rect class="flag" x="395" y="0" width="670" height="340"/><path class="g" d="M0 340.0H1440"/><path class="g" d="M0 185.5H1440"/><path class="g" d="M0 30.9H1440"/><path class="city" d="M5 272.0L15 303.8L25 306.0L35 285.9L45 278.2L55 273.5L65 274.8L75 272.0L85 275.7L95 277.9L105 281.6L115 288.1L125 297.3L135 302.9L145 308.2L155 300.1L165 295.8L175 299.8L185 293.3L195 285.0L205 267.7L215 267.1L225 262.7L235 262.7L245 258.7L255 259.6L265 256.5L275 258.4L285 298.9L295 306.0L305 302.9L315 291.2L325 276.9L335 279.7L345 276.0L355 272.0L365 271.4L375 268.9L385 271.4L395 272.3L405 272.6L415 275.1L425 289.6L435 288.1L445 276.6L455 265.8L465 260.3L475 257.8L485 255.3L495 264.3L505 273.9L515 289.3L525 302.9L535 312.2L545 310.6L555 310.6L565 296.7L575 286.2L585 284.4L595 281.0L605 256.5L615 238.0L625 240.2L635 257.8L645 281.0L655 278.5L665 263.3L675 238.0L685 217.0L695 204.6L705 199.4L715 179.3L725 166.9L735 172.2L745 182.1L755 189.2L765 182.7L775 182.1L785 166.6L795 158.3L805 166.9L815 210.2L825 237.1L835 248.5L845 241.7L855 255.3L865 252.2L875 243.3L885 238.0L895 220.1L905 234.0L915 228.7L925 214.8L935 204.0L945 204.0L955 200.9L965 221.0L975 234.9L985 244.2L995 247.3L1005 232.4L1015 232.1L1025 232.4L1035 213.0L1045 200.9L1055 200.6L1065 199.4L1075 219.5L1085 232.7L1095 249.7L1105 253.8L1115 262.7L1125 253.5L1135 244.2L1145 234.9L1155 221.6L1165 192.3L1175 170.0L1185 176.2L1195 182.4L1205 195.0L1215 198.7L1225 207.1L1235 216.7L1245 213.3L1255 219.8L1265 225.6L1275 217.0L1285 214.5L1295 213.3L1305 215.4L1315 219.5L1325 222.9L1335 221.0L1345 219.5L1355 232.4L1365 231.8L1375 234.3L1385 236.8L1395 228.7L1405 198.7L1415 182.4L1425 179.3L1435 197.8"/><path class="pusa" d="M5 323.0L15 229.0L25 83.5L35 12.4L45 256.2M75 338.1L85 234.9L95 136.0L105 57.8L115 89.9L125 184.5L135 312.8L145 321.8L155 323.0L165 256.2L175 303.2L185 326.1M215 332.0L225 320.5L235 257.8L245 308.8L255 307.9L265 299.5L275 309.4L285 333.2L295 336.9L305 330.1L315 305.7L325 313.1L335 287.1L345 241.7L355 203.4L365 227.8L375 240.8L385 196.6L395 203.1L405 204.3L415 204.3L425 204.3L435 204.3L445 204.3L455 204.3L465 204.3L475 204.3L485 204.3L495 204.3L505 204.3L515 204.3L525 204.3L535 204.3L545 204.3L555 204.3L565 204.3L575 204.3L585 204.3L595 204.3L605 204.3L615 204.3L625 204.3L635 204.3L645 204.3L655 204.3L665 204.3L675 204.3L685 204.3L695 204.3L705 204.3L715 204.3L725 204.3L735 204.3L745 204.3L755 204.3L765 204.3L775 204.3L785 204.3L795 204.3L805 204.3L815 204.3L825 204.3L835 204.3L845 204.3L855 204.3L865 204.3L875 204.3L885 204.3L895 204.3L905 204.3L915 204.3L925 204.3L935 204.3L945 204.3L955 204.3L965 204.3L975 204.3L985 204.3L995 204.3L1005 204.3L1015 204.3L1025 204.3L1035 204.3L1045 204.3L1055 204.3L1065 262.7L1075 266.4L1085 146.2L1095 140.9L1105 200.3L1115 225.9L1125 271.7L1135 234.9L1145 232.7L1155 245.1L1165 250.7L1175 244.5L1185 249.1L1195 252.5L1205 266.4L1215 259.9L1225 265.2L1235 270.8L1245 269.5L1255 262.1L1265 259.9L1275 259.6L1285 247.9L1295 251.6L1305 191.0L1315 160.4L1325 151.8L1335 154.2L1345 188.5L1355 242.0L1365 197.8L1375 206.8L1385 255.3L1395 251.9L1405 260.6L1415 261.5L1425 266.1L1435 248.2"/></svg><span class="plot__y" style="--y:0.455">50</span><span class="plot__y" style="--y:0.909">100</span><span class="plot__cursor" hidden></span></div>
-        <p class="chart__days" aria-hidden="true"><span>27 Aug</span><span>28</span><span>29</span><span>30</span><span>31</span><span>1 Sep</span></p>
-        <figcaption class="plot__read">PM2.5 in µg/m³, hourly, 2024. Move across the chart to read an hour.</figcaption>
-      </figure>
-      <a class="btn" href="https://github.com/Harshtripathi7355/AQI-Trust-Index">AirTrust on GitHub, in progress</a>
-    </div>
-  </section>
-
-  <section class="fed">
-    <div class="container fed__in">
-      <div class="fed__text">
-        <h2>Asking for privacy should not cost you your vote</h2>
-        <p>Clients train one intrusion detector without sharing data. When their privacy levels differ, the usual defence sidelined 40% of honest clients. FedGuard sidelined 0.4%, at about the same accuracy.</p>
-        <p class="tools">PyTorch, Opacus, Flower. Built by a team of five.</p>
-        <a class="btn" href="https://github.com/mayanksharma7804/FedGuard01">FedGuard on GitHub</a>
+      <div class="about__skills">
+        <h2>What I work with</h2>
+        <ul>
+          <li><h3>Moving data</h3><p>Kafka, Spark, Airflow, GitHub Actions</p></li>
+          <li><h3>Storing data</h3><p>DuckDB, Delta Lake, Parquet</p></li>
+          <li><h3>Shaping data</h3><p>SQL, Python, dbt, Pandas</p></li>
+          <li><h3>Checking data</h3><p>Great Expectations, dbt tests, pytest</p></li>
+          <li><h3>Running it</h3><p>Docker, Prometheus, Streamlit, Git</p></li>
+        </ul>
       </div>
-      <table class="votes">
-        <caption>Average say of one honest client. A fair share is 0.100.</caption>
-        <thead><tr><th scope="col">Privacy</th><th scope="col">AutoGM</th><th scope="col">FedGuard</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Strict</th><td style="--v:0"><span>0.000</span></td><td style="--v:.429"><span>0.102</span></td></tr>
-          <tr><th scope="row">Medium</th><td style="--v:.382"><span>0.091</span></td><td style="--v:.429"><span>0.102</span></td></tr>
-          <tr><th scope="row">Loose</th><td style="--v:1"><span>0.238</span></td><td style="--v:.424"><span>0.101</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="rules" class="rules">
-    <div class="container">
-      <h2>What the data taught me</h2>
-      <ul class="rules__grid">
-        <li><h3>Profile before you build</h3><p>The bus feed’s speed field runs backwards. It correlates −0.50 with real speed.</p></li>
-        <li><h3>Never guess an identity</h3><p>Pairing routes by arithmetic merged strangers in 470 of 2,103 groups.</p></li>
-        <li><h3>Quarantine, don’t delete</h3><p>15,938 bad price rows sit in their own table, each with the rule it failed.</p></li>
-        <li><h3>Distrust the label</h3><p>The air data said UTC. The sun said IST. Converting would have put 23% of readings on the wrong day.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="stack" class="stack">
-    <div class="container stack__in">
-      <h2>From feed to answer</h2>
-      <dl>
-        <div><dt>Ingest</dt><dd>Kafka, Spark Structured Streaming, GitHub Actions</dd></div>
-        <div><dt>Store</dt><dd>Delta Lake, Parquet, DuckDB</dd></div>
-        <div><dt>Model</dt><dd>SQL, dbt, star schema, SCD2</dd></div>
-        <div><dt>Check</dt><dd>Great Expectations, dbt tests, pytest</dd></div>
-        <div><dt>Run</dt><dd>Python, Airflow, Docker, Prometheus</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="edu">
-    <div class="container edu__in">
-      <div>
-        <h2>B.Tech, Computer Science</h2>
-        <p class="edu__line">Ajay Kumar Garg Engineering College, Ghaziabad. October 2023 to May 2027, CGPA 7.81.</p>
-      </div>
-      <ul>
-        <li>Python Programming, Infosys</li>
-        <li>Full-Stack Web Development Bootcamp, Udemy</li>
-        <li>PBEL, Artificial Intelligence</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="contact" class="close">
-    <div class="container">
-      <h2>Have a feed nobody has looked at yet?</h2>
-      <a class="close__mail" href="mailto:harshtripathi02325@gmail.com">harshtripathi02325@gmail.com</a>
-      <p class="close__links"><a href="https://github.com/Harshtripathi7355">GitHub</a><a href="https://www.linkedin.com/in/harsh-tripathi-49b869360/">LinkedIn</a><a href="resume/">Resume</a></p>
-      <p class="close__src">Bus positions from Delhi Transport Stack, air readings from CPCB, prices from Agmarknet.</p>
     </div>
   </section>
 </main>
-<script type="application/json" id="pusa">{"pusa":[5.5,35.9,83.0,106.0,27.1,null,null,0.6,34.0,66.0,91.3,80.9,50.3,8.8,5.9,5.5,27.1,11.9,4.5,null,null,2.6,6.3,26.6,10.1,10.4,13.1,9.9,2.2,1.0,3.2,11.1,8.7,17.1,31.8,44.2,36.3,32.1,46.4,44.3,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,25.0,23.8,62.7,64.4,45.2,36.9,22.1,34.0,34.7,30.7,28.9,30.9,29.4,28.3,23.8,25.9,24.2,22.4,22.8,25.2,25.9,26.0,29.8,28.6,48.2,58.1,60.9,60.1,49.0,31.7,46.0,43.1,27.4,28.5,25.7,25.4,23.9,29.7],"city":[22.0,11.7,11.0,17.5,20.0,21.5,21.1,22.0,20.8,20.1,18.9,16.8,13.8,12.0,10.3,12.9,14.3,13.0,15.1,17.8,23.4,23.6,25.0,25.0,26.3,26.0,27.0,26.4,13.3,11.0,12.0,15.8,20.4,19.5,20.7,22.0,22.2,23.0,22.2,21.9,21.8,21.0,16.3,16.8,20.5,24.0,25.8,26.6,27.4,24.5,21.4,16.4,12.0,9.0,9.5,9.5,14.0,17.4,18.0,19.1,27.0,33.0,32.3,26.6,19.1,19.9,24.8,33.0,39.8,43.8,45.5,52.0,56.0,54.3,51.1,48.8,50.9,51.1,56.1,58.8,56.0,42.0,33.3,29.6,31.8,27.4,28.4,31.3,33.0,38.8,34.3,36.0,40.5,44.0,44.0,45.0,38.5,34.0,31.0,30.0,34.8,34.9,34.8,41.1,45.0,45.1,45.5,39.0,34.7,29.2,27.9,25.0,28.0,31.0,34.0,38.3,47.8,55.0,53.0,51.0,46.9,45.7,43.0,39.9,41.0,38.9,37.0,39.8,40.6,41.0,40.3,39.0,37.9,38.5,39.0,34.8,35.0,34.2,33.4,36.0,45.7,51.0,52.0,46.0]}</script>
+<footer id="contact" class="contact">
+  <div class="container">
+    <h2>Let’s talk about data</h2>
+    <p class="contact__line">If you need a data engineer, write to me.</p>
+    <a class="contact__mail" href="mailto:harshtripathi02325@gmail.com">harshtripathi02325@gmail.com</a>
+    <p class="contact__links"><a href="https://github.com/Harshtripathi7355">GitHub</a><a href="https://www.linkedin.com/in/harsh-tripathi-49b869360/">LinkedIn</a><a href="resume/">Resume</a></p>
+    <p class="contact__src">Data: bus positions from Delhi Transport Stack. Crop prices from Agmarknet, via data.gov.in. Air readings from CPCB, via the <a href="https://github.com/Vonter/india-cpcb-aqi">india-cpcb-aqi</a> dataset (ODbL).</p>
+  </div>
+</footer>
 </body>
 </html>

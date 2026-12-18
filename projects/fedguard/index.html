@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FedGuard, a project by Harsh Tripathi</title>
+<meta name="description" content="Lets computers learn to spot network attacks together, without sharing private data.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script src="../../theme.js"></script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="../../">Harsh Tripathi</a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="../../#projects">Projects</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../resume/">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden><span class="theme__knob"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button>
+  </div>
+</header>
+<main id="main">
+  <article class="project">
+    <header class="container project__top">
+      <a class="back" href="../../#projects">All projects</a>
+      <div class="project__title">
+        <h1>FedGuard</h1>
+        <p class="project__line">Lets computers learn to spot network attacks together, without sharing private data.</p>
+        <a class="btn btn--primary" href="https://github.com/mayanksharma7804/FedGuard01"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>View code on GitHub</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Private machine learning</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Made by</dt><dd>Team of five</dd></div>
+        <div><dt>Status</dt><dd>Complete</dd></div>
+        <div><dt>Tools</dt><dd>PyTorch, Opacus, Flower, Python</dd></div>
+      </dl>
+    </header>
+    <div class="container"><figure class="figure">
+  <h2>Honest computers that were ignored</h2>
+  <p class="figure__lead">Lower is better. Ten computers, with three different levels of privacy.</p>
+  <div class="bars"><p><span>Common method (AutoGM)</span><b>40%</b></p><i style="--v:.4"></i><p><span>FedGuard</span><b>0.4%</b></p><i class="hot" style="--v:.004"></i></div>
+  <figcaption>Both methods were about equally accurate in this test.</figcaption>
+</figure></div>
+    <div class="container story">
+      <section><h2>The problem</h2><div><p class="big">To protect private data, each computer adds random noise to what it sends. The usual safety check sees that noise, thinks the computer is an attacker, and ignores it.</p></div></section>
+      <section><h2>How it works</h2><ol class="steps"><li><h3>Train</h3><p>Each computer trains on its own data. The data never leaves it.</p></li><li><h3>Hide</h3><p>Noise is added to the update, so private details cannot be read from it.</p></li><li><h3>Check</h3><p>FedGuard works out how much noise to expect. Only the extra difference looks suspicious.</p></li><li><h3>Combine</h3><p>The updates are joined into one shared model.</p></li></ol></section>
+      <section><h2>Results</h2><ul class="results"><li><b>0.4%</b><span>of honest computers ignored, against 40% with AutoGM</span></li><li><b>Within 1%</b><span>of the real noise, when FedGuard predicts it</span></li><li><b>207</b><span>test runs, all in the repository</span></li></ul></section>
+      <section><h2>What I learned</h2><div><p>A safety check must know about privacy noise. Without that, it punishes the people who ask for the most privacy.</p><p>One test is not enough. We ran every main test three times with different starting points.</p></div></section>
+      <section><h2>What it cannot do yet</h2><div><p>FedGuard does not win every time. When 40% of the computers are attackers, every method we tried fails, including ours.</p></div></section>
+    </div>
+    <a class="next" href="../delhi-bus/"><span class="container"><span>Next project</span><b>Delhi Bus Reliability</b></span></a>
+  </article>
+</main>
+<footer id="contact" class="contact">
+  <div class="container">
+    <h2>Let’s talk about data</h2>
+    <p class="contact__line">If you need a data engineer, write to me.</p>
+    <a class="contact__mail" href="mailto:harshtripathi02325@gmail.com">harshtripathi02325@gmail.com</a>
+    <p class="contact__links"><a href="https://github.com/Harshtripathi7355">GitHub</a><a href="https://www.linkedin.com/in/harsh-tripathi-49b869360/">LinkedIn</a><a href="../../resume/">Resume</a></p>
+    <p class="contact__src">Data: bus positions from Delhi Transport Stack. Crop prices from Agmarknet, via data.gov.in. Air readings from CPCB, via the <a href="https://github.com/Vonter/india-cpcb-aqi">india-cpcb-aqi</a> dataset (ODbL).</p>
+  </div>
+</footer>
+</body>
+</html>

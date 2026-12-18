@@ -1,6 +1,7 @@
 // 1. Hero: replay of real bus positions over the roads those buses drew.
 (async () => {
   const hero = document.querySelector('.hero');
+  if (!hero) return;
   const canvas = hero.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const map = hero.querySelector('.map');
@@ -62,11 +63,13 @@
     ctx.globalAlpha = 1; ctx.fill(heads);
 
     const min = 15 * 60 + 10 + Math.floor((t * meta.stepSec) / 60);
-    const label = `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+    const label = `${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, '0')}`;
     const on = meta.onRoad[Math.round(t)].toLocaleString('en-IN');
-    if (clock.textContent !== label) {
+    if (clock.dataset.at !== label) {
+      clock.dataset.at = label;
       // one fixed-width cell per character, so the time does not wobble as it runs
-      clock.replaceChildren(...[...label].map((ch) => Object.assign(document.createElement('span'), { textContent: ch })));
+      const cell = (textContent, className) => Object.assign(document.createElement('span'), { textContent, className });
+      clock.replaceChildren(...[...label].map((ch) => cell(ch, ch === ':' ? 'colon' : 'digit')), cell(min < 720 ? ' AM' : ' PM', 'half'));
       count.textContent = on;
     }
   };
@@ -123,9 +126,10 @@
   setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 })();
 
-// 2. Mandi: five real comparisons from mart_nearby_better_price.
+// 2. Mandi Pulse page: five real comparisons from mart_nearby_better_price.
 (() => {
   const root = document.querySelector('.trade');
+  if (!root) return;
   const rows = {
     Wheat: ['Shujalpur', 2786, 'Ichhawar', 3320, 49.4, 34.58, 499, '17 Dec 2026'],
     Cotton: ['Petlawad', 10200, 'Thandla', 11500, 23.6, 16.5, 1284, '7 Dec 2026'],
@@ -133,31 +137,31 @@
     Maize: ['Haatpipliya', 2410, 'Dewas', 2810, 30.1, 21.1, 379, '17 Dec 2026'],
     Onion: ['Aruppukottai', 4750, 'Anna Nagar', 6800, 45, 31.48, 2019, '9 Dec 2026'],
   };
-  const rs = (v) => `₹${v.toLocaleString('en-IN')}`;
+  const rs = (v) => `₹${Math.round(v).toLocaleString('en-IN')}`;
   const set = (k, v) => { root.querySelector(`[data-f="${k}"]`).textContent = v; };
   const form = root.querySelector('form');
   form.hidden = false;
   form.addEventListener('change', () => {
-    const crop = new FormData(form).get('crop');
-    const [from, own, to, best, km, cost, gain, date] = rows[crop];
+    const [from, own, to, best, km, cost, gain, date] = rows[new FormData(form).get('crop')];
     set('from', from); set('own', rs(own)); set('to', to); set('best', rs(best));
-    set('km', `${km} km`); set('gain', rs(gain)); set('cost', `₹${cost.toFixed(2)}`); set('date', date); set('crop', crop.toLowerCase());
-    root.style.setProperty('--road', km / 50);
+    set('km', `${km} km`); set('gain', rs(gain)); set('cost', rs(cost)); set('date', date);
+    root.querySelector('[data-bar]').style.setProperty('--v', own / best);
   });
   form.reset();
 })();
 
-// 3. Air: read any hour off the chart.
+// 3. AirTrust page: read any hour off the chart.
 (() => {
   const plot = document.querySelector('.plot');
+  if (!plot) return;
   const out = document.querySelector('.plot__read');
   const d = JSON.parse(document.getElementById('pusa').textContent);
   const line = plot.querySelector('.plot__cursor');
   const rest = out.textContent;
   const show = (i) => {
-    const day = new Date(Date.UTC(2024, 7, 27, i));
-    const when = `${day.getUTCDate()} ${day.getUTCMonth() === 7 ? 'Aug' : 'Sep'}, ${String(day.getUTCHours()).padStart(2, '0')}:00`;
-    out.textContent = `${when}. Pusa ${d.pusa[i] ?? 'no reading'}, city median ${d.city[i]} µg/m³`;
+    const day = new Date(Date.UTC(2024, 7, 27, i)), h = day.getUTCHours();
+    const when = `${day.getUTCDate()} ${day.getUTCMonth() === 7 ? 'Aug' : 'Sep'}, ${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+    out.textContent = `${when}. Pusa sensor: ${d.pusa[i] ?? 'no reading'}. Middle value of all stations: ${d.city[i]}.`;
     line.style.transform = `translateX(${((i + 0.5) / d.city.length) * plot.clientWidth}px)`;
     line.hidden = false;
   };
