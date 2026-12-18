@@ -7,10 +7,6 @@
 @import url("./base.css");
 
 :root {
-  --paper-sheet: oklch(99% 0.002 250);
-  --paper-sheet-ink: oklch(20% 0.01 250);
-  --paper-sheet-ink-2: oklch(38% 0.01 250);
-  --paper-sheet-link: oklch(28% 0.06 245);
   --color-accent-hover: oklch(86% 0.13 80); --color-accent-press: oklch(76% 0.15 80);
 }
 
@@ -94,6 +90,7 @@ a:not(.btn):not(.wordmark):hover { color: var(--color-accent); }
 .diff th { text-align: left; font-weight: 500; color: var(--color-muted); padding: var(--space-sm) var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .diff td { padding: var(--space-md) var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .diff th:first-child, .diff td:first-child { width: 2.5rem; padding-right: 0; }
+.diffwrap { overflow-x: auto; }
 .gut { color: var(--color-accent); }
 .chg .minus { background: var(--color-bad-soft); color: var(--color-bad); }
 .chg .plus { background: var(--color-ok-soft); color: var(--color-ok); }
@@ -126,7 +123,6 @@ a:not(.btn):not(.wordmark):hover { color: var(--color-accent); }
 .foot { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl); color: var(--color-muted); font-size: var(--text-sm); }
 
 @media (max-width: 60rem) {
-  .nav__links { display: none; }
   .head--split, .rows li, .diffsec, .trailsec, .proj { grid-template-columns: minmax(0, 1fr); }
   .head--split .lead { justify-self: start; text-align: left; }
   .diffsec .head, .trailsec .head { margin-bottom: var(--space-xl); }
@@ -137,6 +133,11 @@ a:not(.btn):not(.wordmark):hover { color: var(--color-accent); }
   .trail li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
 }
 @media (max-width: 40rem) {
+  .nav__in { flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-md); padding-block: var(--space-xs); }
+  .nav nav { order: 3; flex-basis: 100%; margin-left: 0; }
+  .nav__links { justify-content: space-between; gap: var(--space-xs); }
+  .nav__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hero { min-height: 0; }
   .proj { padding: var(--space-lg); }
   .proj__facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .stack { grid-template-columns: minmax(0, 1fr); }

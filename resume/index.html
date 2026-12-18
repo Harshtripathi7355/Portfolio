@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harsh Tripathi · Resume</title>
+<title>Harsh Tripathi, Data Engineer: Resume</title>
+<meta name="description" content="One-page resume of Harsh Tripathi, data engineer in Delhi: batch and streaming pipelines in Python, SQL, Spark and dbt.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +32,7 @@
   </header>
 
   <h2>Summary</h2>
-  <p class="cv__summary">Computer Science undergraduate (B.Tech 2027) building end-to-end data pipelines on India's public data: batch and streaming ingestion, lakehouse layers, dbt models with tests, data contracts and quality gates. Every project is profiled before it is built, runs on real data at millions of rows, and publishes measured results with their caveats.</p>
+  <p class="cv__summary">Computer Science undergraduate (B.Tech 2027) building end-to-end data pipelines on India’s public data: batch and streaming ingestion, lakehouse layers, dbt models with tests, data contracts and quality gates. Every project is profiled before it is built, runs on real data at millions of rows, and publishes measured results with their caveats.</p>
 
   <h2>Projects</h2>
   <div class="cv__item">
@@ -45,8 +46,8 @@
   <div class="cv__item">
     <div class="cv__row"><span><b>Delhi Bus Reliability</b> – Real-time GTFS-RT Pipeline | <i>Kafka (Redpanda), Spark Structured Streaming, dbt, DuckDB, Docker</i> <a class="lnk" href="https://github.com/Harshtripathi7355/Delhi-Bus-Reliability"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a></span><span>2026</span></div>
     <ul>
-      <li>Streamed Delhi's live bus GPS feed (~3,600 buses, 10–12M events a day) through Kafka and Spark with watermarked dedupe and a dead-letter queue, plus a batch tier for headways and wait times.</li>
-      <li>Measured 693,013 gaps across 981 route directions: riders wait 1.96× longer than evenly spaced buses would need; 10.9% of buses arrive in pairs.</li>
+      <li>Streamed Delhi’s live bus GPS feed (~3,600 buses, 10–12M events a day) through Kafka and Spark with watermarked dedupe and a dead-letter queue, plus a batch tier for headways and wait times.</li>
+      <li>Measured 693,013 gaps across 981 route directions from 36.5 hours of recording: riders wait 1.96× as long as evenly spaced buses would need; 27.2% of gaps exceed 30 minutes.</li>
       <li>Profiling exposed a backwards speed field (r = −0.50) and a route-pairing guess that merged 470 of 2,103 groups; replaced both with derived, sourced values.</li>
     </ul>
   </div>
@@ -55,14 +56,14 @@
     <ul>
       <li>Built a bronze/silver/gold lakehouse over 93.4M CPCB readings from 62 Delhi NCR stations, with a Great Expectations data contract that blocks bad writes.</li>
       <li>Wrote a versioned Spark rules engine (stuck sensors, impossible PM2.5 &gt; PM10, spikes, drift) where every flag carries its rule, reason and evidence; 45 tests green in GitHub Actions.</li>
-      <li>Found the source's “UTC” timestamps were IST; converting blindly would have moved ~23% of readings onto the wrong day.</li>
+      <li>Found the source’s “UTC” timestamps were IST; converting blindly would have moved ~23% of readings onto the wrong day.</li>
     </ul>
   </div>
   <div class="cv__item">
     <div class="cv__row"><span><b>FedGuard</b> – Federated Intrusion Detection with Privacy (team of 5) | <i>PyTorch, Opacus, Flower</i> <a class="lnk" href="https://github.com/mayanksharma7804/FedGuard01"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a></span><span>2026</span></div>
     <ul>
       <li>Trained a shared intrusion-detection model with federated learning (Flower), so raw data never leaves a client; protected updates with differential privacy (Opacus).</li>
-      <li>Designed a noise-aware aggregation rule that predicted privacy noise within 1%: sidelined 0.4% of honest clients vs. 40% for AutoGM at equal accuracy over 207 reproducible runs.</li>
+      <li>Designed a noise-aware aggregation rule that predicted privacy noise within 1%; with mixed privacy levels it sidelined 0.4% of honest clients vs. 40% for AutoGM at equal accuracy (207 runs in total).</li>
     </ul>
   </div>
 
@@ -78,7 +79,7 @@
   <h2>Certifications</h2>
   <ul>
     <li>Python Programming Certification (Infosys) | The Complete Full-Stack Web Development Bootcamp (Udemy)</li>
-    <li>PBEL Virtual Internship, Artificial Intelligence</li>
+    <li>PBEL (equivalent to a virtual internship), Artificial Intelligence</li>
   </ul>
 
   <h2>Achievements</h2>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harsh Tripathi · Data Engineer</title>
-<meta name="description" content="Harsh Tripathi builds data pipelines on India's public data: mandi prices, Delhi bus GPS and air-quality sensors.">
+<meta name="description" content="Harsh Tripathi builds data pipelines on India’s public data: mandi prices, Delhi bus GPS and air-quality sensors.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@
       </div>
       <figure class="hero__reading">
         <p class="reading">1.96&times;</p>
-        <figcaption>How much longer a Delhi bus rider waits than evenly spaced buses would need. <span class="measured cool">693,013 gaps, 981 route directions</span></figcaption>
+        <figcaption>The wait for a Delhi cluster bus, against evenly spaced buses. <span class="measured cool">693,013 gaps, 36.5 hours, December 2026</span></figcaption>
       </figure>
     </div>
   </section>
@@ -52,12 +52,12 @@
     <div class="container">
       <div class="head">
         <h2>Four rules I build by</h2>
-        <p class="lead">Each one was learned from a dataset that lied.</p>
+        <p class="lead">Each one learned on real data.</p>
       </div>
       <ol class="rows">
         <li>
           <h3>Profile before you build.</h3>
-          <p>Delhi’s bus feed has no timetable, and its speed field runs backwards: it correlates <span class="measured cool">&minus;0.50</span> with real speed.</p>
+          <p>Delhi’s bus feed has no usable timetable, and its speed field runs backwards: it correlates <span class="measured cool">&minus;0.50</span> with real speed.</p>
         </li>
         <li>
           <h3>Never guess an identity.</h3>
@@ -90,7 +90,7 @@
           </div>
           <dl class="proj__facts">
             <div><dt>Rows</dt><dd class="measured">3,837,636</dd></div>
-            <div><dt>Market names resolved</dt><dd class="measured">7,309 &rarr; 4,223</dd></div>
+            <div><dt>Market names resolved</dt><dd class="measured">7,309 to 4,223</dd></div>
             <div><dt>Match precision</dt><dd class="measured">0.978</dd></div>
           </dl>
           <p class="proj__stack">dbt, DuckDB, Airflow, rapidfuzz, Streamlit</p>
@@ -103,7 +103,7 @@
           </div>
           <dl class="proj__facts">
             <div><dt>Gaps measured</dt><dd class="measured">693,013</dd></div>
-            <div><dt>Buses in pairs</dt><dd class="measured">10.9%</dd></div>
+            <div><dt>Gaps under 2 min</dt><dd class="measured">10.9%</dd></div>
             <div><dt>Gaps over 30 min</dt><dd class="measured">27.2%</dd></div>
           </dl>
           <p class="proj__stack">Kafka (Redpanda), Spark Streaming, dbt, DuckDB, Shapely</p>
@@ -128,7 +128,7 @@
             <p>Federated intrusion detection with differential privacy, built in a team of five.</p>
           </div>
           <dl class="proj__facts">
-            <div><dt>Honest clients sidelined</dt><dd class="measured">0.4% vs 40%</dd></div>
+            <div><dt>Honest clients sidelined, mixed privacy</dt><dd class="measured">0.4% vs 40%</dd></div>
             <div><dt>Reproducible runs</dt><dd class="measured">207</dd></div>
             <div><dt>Noise prediction</dt><dd class="measured">within 1%</dd></div>
           </dl>
@@ -148,15 +148,15 @@
       </div>
       <div class="panel">
         <div class="panel__top"><span>Route 102A, both directions</span><span class="measured cool">dilli-bus-pulse</span></div>
-        <table class="diff">
-          <thead><tr><th scope="col"><span class="visually-hidden">Change</span></th><th scope="col">Field</th><th scope="col">Inferred (odd, odd+1)</th><th scope="col">From routes.txt</th></tr></thead>
+        <div class="diffwrap" tabindex="0" role="region" aria-label="Route 102A, guessed and sourced"><table class="diff">
+          <thead><tr><th scope="col"><span class="visually-hidden">Change</span></th><th scope="col">Field</th><th scope="col">Guessed</th><th scope="col">From routes.txt</th></tr></thead>
           <tbody>
             <tr><td></td><td>Direction one</td><td class="measured">route_id 1</td><td class="measured">route_id 1</td></tr>
             <tr class="chg"><td class="gut">&plusmn;</td><td>Direction two</td><td class="measured minus"><s>route_id 2</s></td><td class="measured plus">route_id 4</td></tr>
             <tr class="chg"><td class="gut">&plusmn;</td><td>Groups merged wrongly</td><td class="measured minus"><s>470 of 2,103</s></td><td class="plus">none: names, not guesses</td></tr>
           </tbody>
-        </table>
-        <p class="panel__why"><span class="person">Harsh</span> <span class="measured cool">docs/route_identity.md</span> &ldquo;Paths from merged groups were wrong eight times as often.&rdquo;</p>
+        </table></div>
+        <p class="panel__why"><span>Merged paths over 150 m off: <span class="measured cool">35.8%</span>. Real routes: <span class="measured cool">3.8%</span>.</span></p>
       </div>
     </div>
   </section>
@@ -202,7 +202,7 @@
         <li><span class="measured cool">Oct 2023 to May 2027</span><span class="person">B.Tech, Computer Science</span><span>Ajay Kumar Garg Engineering College, Ghaziabad. CGPA <span class="measured">7.81</span></span></li>
         <li><span class="measured cool">Certificate</span><span class="person">Python Programming</span><span>Infosys</span></li>
         <li><span class="measured cool">Certificate</span><span class="person">Full-Stack Web Development Bootcamp</span><span>Udemy</span></li>
-        <li><span class="measured cool">Internship</span><span class="person">PBEL Virtual Internship</span><span>Artificial Intelligence</span></li>
+        <li><span class="measured cool">Certificate</span><span class="person">PBEL, virtual internship equivalent</span><span>Artificial Intelligence</span></li>
       </ol>
     </div>
   </section>

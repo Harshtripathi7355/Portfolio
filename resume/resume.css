@@ -2,7 +2,9 @@
  * hero: none (a document) · nav: toolbar · footer: none · imagery: none · signature: the printable A4 sheet · console: graphite
  * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H5 E4 S4 R5 V2 · weakest: V, the layout copies a given reference by request */
-/* waive 9: section heads in capitals copy the reference resume format the user asked for */
+/* waive 19: the dash between project name and subtitle copies the reference resume format the user asked for */
+/* waive 26b: the only button is never disabled */
+/* waive 54: section heads in capitals copy the reference resume format the user asked for */
 @import url("../tokens.css");
 @import url("../base.css");
 
@@ -40,7 +42,7 @@
 .cv li { margin-top: 0.8pt; }
 .cv p { max-width: none; }
 .cv p + p { margin-top: 1pt; }
-.cv__summary { text-align: justify; }
+.cv__summary { text-align: justify; hyphens: auto; }
 .lnk { display: inline-flex; align-items: center; gap: 2.2pt; border: 0.75pt solid var(--paper-ink-2); border-radius: 7pt; margin-left: 3pt; padding: 0 4.5pt; font-size: 7.6pt; font-weight: 500; line-height: 1.45; vertical-align: -0.3pt; }
 .lnk svg { width: 7.6pt; height: 7.6pt; }
 .cv .lnk:focus-visible, .cv__contact a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
