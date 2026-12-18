@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsh Tripathi · Data Engineer</title>
+<meta name="description" content="Harsh Tripathi builds data pipelines on India's public data: mandi prices, Delhi bus GPS and air-quality sensors.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="./">Harsh Tripathi</a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="#principles">Principles</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="resume/">Resume</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary" href="mailto:harshtripathi02325@gmail.com">Email Harsh</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero: Corridor -->
+  <section class="hero">
+    <div class="container hero__in">
+      <h1>Data I would sign my name&nbsp;to.</h1>
+      <p class="lead">I build pipelines on India’s public data, then measure what they find.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#work">See the pipelines</a>
+        <a class="btn" href="resume/">Read the resume</a>
+      </div>
+      <figure class="hero__reading">
+        <p class="reading">1.96&times;</p>
+        <figcaption>How much longer a Delhi bus rider waits than evenly spaced buses would need. <span class="measured cool">693,013 gaps, 981 route directions</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Principles: Rows -->
+  <section id="principles" class="sec">
+    <div class="container">
+      <div class="head">
+        <h2>Four rules I build by</h2>
+        <p class="lead">Each one was learned from a dataset that lied.</p>
+      </div>
+      <ol class="rows">
+        <li>
+          <h3>Profile before you build.</h3>
+          <p>Delhi’s bus feed has no timetable, and its speed field runs backwards: it correlates <span class="measured cool">&minus;0.50</span> with real speed.</p>
+        </li>
+        <li>
+          <h3>Never guess an identity.</h3>
+          <p>An arithmetic guess at route pairs merged unrelated routes in <span class="measured cool">470 of 2,103</span> groups.</p>
+        </li>
+        <li>
+          <h3>Quarantine, don’t delete.</h3>
+          <p>Mandi Pulse keeps <span class="measured cool">15,938</span> rejected price rows in their own table, with the rule that caught them.</p>
+        </li>
+        <li>
+          <h3>Every flag carries its evidence.</h3>
+          <p>AirTrust’s nine sensor rules each stamp a rule id, a version and a reason on what they flag.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Work: Index -->
+  <section id="work" class="sec sec--band">
+    <div class="container">
+      <div class="head head--split">
+        <h2>The work</h2>
+        <p class="lead">Three public-data pipelines and one privacy system.</p>
+      </div>
+      <div class="index" role="list">
+        <article class="proj proj--lead" role="listitem">
+          <div class="proj__name">
+            <h3>Mandi Pulse</h3>
+            <p>Captures India’s daily mandi prices before the API forgets them, then answers: where within 50&nbsp;km does my crop sell for more?</p>
+          </div>
+          <dl class="proj__facts">
+            <div><dt>Rows</dt><dd class="measured">3,837,636</dd></div>
+            <div><dt>Market names resolved</dt><dd class="measured">7,309 &rarr; 4,223</dd></div>
+            <div><dt>Match precision</dt><dd class="measured">0.978</dd></div>
+          </dl>
+          <p class="proj__stack">dbt, DuckDB, Airflow, rapidfuzz, Streamlit</p>
+          <p class="proj__links"><span class="chip chip--ok">Complete</span> <a href="https://github.com/Harshtripathi7355/mandi-pulse">GitHub repository</a></p>
+        </article>
+        <article class="proj" role="listitem">
+          <div class="proj__name">
+            <h3>Delhi Bus Reliability</h3>
+            <p>Records the live GPS feed of Delhi’s buses and scores every route on the wait it really delivers.</p>
+          </div>
+          <dl class="proj__facts">
+            <div><dt>Gaps measured</dt><dd class="measured">693,013</dd></div>
+            <div><dt>Buses in pairs</dt><dd class="measured">10.9%</dd></div>
+            <div><dt>Gaps over 30 min</dt><dd class="measured">27.2%</dd></div>
+          </dl>
+          <p class="proj__stack">Kafka (Redpanda), Spark Streaming, dbt, DuckDB, Shapely</p>
+          <p class="proj__links"><span class="chip chip--cool">Recording</span> <a href="https://github.com/Harshtripathi7355/Delhi-Bus-Reliability">GitHub repository</a></p>
+        </article>
+        <article class="proj" role="listitem">
+          <div class="proj__name">
+            <h3>AirTrust</h3>
+            <p>Scores the reliability of Delhi NCR’s air-quality stations: stuck sensors, impossible readings, calibration drift.</p>
+          </div>
+          <dl class="proj__facts">
+            <div><dt>Readings</dt><dd class="measured">93.4 M</dd></div>
+            <div><dt>Stations</dt><dd class="measured">62</dd></div>
+            <div><dt>Tests in CI</dt><dd class="measured">45</dd></div>
+          </dl>
+          <p class="proj__stack">PySpark, Delta Lake, Great Expectations, DuckDB</p>
+          <p class="proj__links"><span class="chip chip--cool">In progress</span> <a href="https://github.com/Harshtripathi7355/AQI-Trust-Index">GitHub repository</a></p>
+        </article>
+        <article class="proj" role="listitem">
+          <div class="proj__name">
+            <h3>FedGuard</h3>
+            <p>Federated intrusion detection with differential privacy, built in a team of five.</p>
+          </div>
+          <dl class="proj__facts">
+            <div><dt>Honest clients sidelined</dt><dd class="measured">0.4% vs 40%</dd></div>
+            <div><dt>Reproducible runs</dt><dd class="measured">207</dd></div>
+            <div><dt>Noise prediction</dt><dd class="measured">within 1%</dd></div>
+          </dl>
+          <p class="proj__stack">PyTorch, Opacus, Flower</p>
+          <p class="proj__links"><span class="chip chip--ok">Complete</span> <a href="https://github.com/mayanksharma7804/FedGuard01">GitHub repository</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diff: what a guess costs -->
+  <section class="sec">
+    <div class="container diffsec">
+      <div class="head">
+        <h2>What one guess cost</h2>
+        <p class="lead">Route 102A, before and after the static feed arrived.</p>
+      </div>
+      <div class="panel">
+        <div class="panel__top"><span>Route 102A, both directions</span><span class="measured cool">dilli-bus-pulse</span></div>
+        <table class="diff">
+          <thead><tr><th scope="col"><span class="visually-hidden">Change</span></th><th scope="col">Field</th><th scope="col">Inferred (odd, odd+1)</th><th scope="col">From routes.txt</th></tr></thead>
+          <tbody>
+            <tr><td></td><td>Direction one</td><td class="measured">route_id 1</td><td class="measured">route_id 1</td></tr>
+            <tr class="chg"><td class="gut">&plusmn;</td><td>Direction two</td><td class="measured minus"><s>route_id 2</s></td><td class="measured plus">route_id 4</td></tr>
+            <tr class="chg"><td class="gut">&plusmn;</td><td>Groups merged wrongly</td><td class="measured minus"><s>470 of 2,103</s></td><td class="plus">none: names, not guesses</td></tr>
+          </tbody>
+        </table>
+        <p class="panel__why"><span class="person">Harsh</span> <span class="measured cool">docs/route_identity.md</span> &ldquo;Paths from merged groups were wrong eight times as often.&rdquo;</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack: panels -->
+  <section id="stack" class="sec sec--band">
+    <div class="container">
+      <div class="head">
+        <h2>The stack, by stage</h2>
+      </div>
+      <div class="panels stack">
+        <div class="stack__cell stack__cell--lead">
+          <h3>Ingest</h3>
+          <p class="measured">Kafka (Redpanda), Spark Structured Streaming, httpx, GTFS-RT, data.gov.in APIs, GitHub Actions</p>
+        </div>
+        <div class="stack__cell">
+          <h3>Store</h3>
+          <p class="measured">Delta Lake, Parquet, DuckDB, bronze/silver/gold</p>
+        </div>
+        <div class="stack__cell">
+          <h3>Model</h3>
+          <p class="measured">dbt, star schema, SCD2, incremental facts, SQL window functions</p>
+        </div>
+        <div class="stack__cell">
+          <h3>Check</h3>
+          <p class="measured">Great Expectations, dbt tests, data contracts, pytest</p>
+        </div>
+        <div class="stack__cell">
+          <h3>Run and serve</h3>
+          <p class="measured">Airflow (Cosmos), Docker, Prometheus, Streamlit</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trail: education -->
+  <section class="sec">
+    <div class="container trailsec">
+      <div class="head">
+        <h2>Where I learned it</h2>
+      </div>
+      <ol class="trail">
+        <li><span class="measured cool">Oct 2023 to May 2027</span><span class="person">B.Tech, Computer Science</span><span>Ajay Kumar Garg Engineering College, Ghaziabad. CGPA <span class="measured">7.81</span></span></li>
+        <li><span class="measured cool">Certificate</span><span class="person">Python Programming</span><span>Infosys</span></li>
+        <li><span class="measured cool">Certificate</span><span class="person">Full-Stack Web Development Bootcamp</span><span>Udemy</span></li>
+        <li><span class="measured cool">Internship</span><span class="person">PBEL Virtual Internship</span><span>Artificial Intelligence</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Close -->
+  <section id="contact" class="sec close">
+    <div class="container close__in">
+      <h2>Hiring a data engineer?</h2>
+      <a class="close__mail" href="mailto:harshtripathi02325@gmail.com">harshtripathi02325@gmail.com</a>
+      <p class="close__links"><a href="https://github.com/Harshtripathi7355">GitHub</a> <a href="https://www.linkedin.com/in/harsh-tripathi-49b869360/">LinkedIn</a> <a href="resume/">Resume</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <p>Harsh Tripathi, data engineer, Delhi. Numbers from the linked repositories, December 2026.</p>
+  </div>
+</footer>
+</body>
+</html>
