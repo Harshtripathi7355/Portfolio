@@ -4,48 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AirTrust, a project by Harsh Tripathi</title>
-<meta name="description" content="Finds air-quality sensors in Delhi that are giving wrong readings.">
+<meta name="description" content="Checks whether Delhi’s air-quality sensors can be trusted, and what changes when the broken readings are left out.">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <script src="../../theme.js"></script>
 <link rel="preconnect" href="https://api.fontshare.com">
-<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../site.css">
 <script src="../../main.js" defer></script>
+<script src="../../film.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container nav__in">
-    <a class="wordmark" href="../../">Harsh Tripathi</a>
+    <a class="wordmark" href="../../"><span class="wordmark__dot" aria-hidden="true"></span>Harsh Tripathi</a>
     <nav aria-label="Primary">
       <ul class="nav__links">
-        <li><a href="../../#projects">Projects</a></li>
-        <li><a href="../../#stack">Tools</a></li>
+        <li><a href="../../#work">Work</a></li>
+        <li><a href="../../#tools">Tools</a></li>
         <li><a href="../../#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <div class="nav__end"><button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden><span class="theme__knob"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button><a class="btn btn--small" href="../../resume/">Resume</a></div>
+    <div class="nav__end"><button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden><span class="theme__knob"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button><a class="btn btn--primary btn--small" href="../../resume/">Resume</a></div>
   </div>
 </header>
 <main id="main">
   <article class="project">
     <header class="container project__top">
-      <a class="back" href="../../#projects">All projects</a>
-      <div class="project__title">
-        <h1>AirTrust</h1>
-        <p class="project__line">Finds air-quality sensors in Delhi that are giving wrong readings.</p>
-        <a class="btn btn--primary" href="https://github.com/Harshtripathi7355/AQI-Trust-Index"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>View code on GitHub</a>
+      <a class="back" href="../../#airtrust"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All work</a>
+      <div class="project__head">
+        <div class="project__title">
+          <h1>AirTrust</h1>
+          <p class="chapter__kind">Data quality pipeline</p>
+          <p class="project__line">Checks whether Delhi’s air-quality sensors can be trusted, and what changes when the broken readings are left out.</p>
+          <div class="chapter__links"><a class="btn btn--accent" href="https://harshtripathi7355.github.io/AQI-Trust-Index/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a13.5 13.5 0 0 0 0 18 13.5 13.5 0 0 0 0-18M3 12h18"/></svg>Open the live site</a><a class="btn" href="https://github.com/Harshtripathi7355/AQI-Trust-Index"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Code on GitHub</a></div>
+        </div>
+        <dl class="facts profile">
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Made by</dt><dd>Harsh</dd></div>
+          <div><dt>Status</dt><dd>Complete, with a live site</dd></div>
+          <div><dt>Tools</dt><dd>PySpark, Delta Lake, Great Expectations, DuckDB, Streamlit</dd></div>
+        </dl>
       </div>
-      <dl class="facts profile">
-        <div><dt>Type</dt><dd>Data quality checks</dd></div>
-        <div><dt>Year</dt><dd>2026</dd></div>
-        <div><dt>Made by</dt><dd>Harsh</dd></div>
-        <div><dt>Status</dt><dd>In progress</dd></div>
-        <div><dt>Tools</dt><dd>PySpark, Delta Lake, Great Expectations, DuckDB</dd></div>
-      </dl>
     </header>
+    <div class="container project__film"><figure class="film" data-film="../../films/aqi.json">
+          <div class="film__stage">
+            <img class="film__poster" src="../../films/aqi/f05.webp" alt="The AirTrust app: two weeks of PM10 readings at DTU, Delhi, with broken readings marked in red." loading="lazy" width="1280" height="800">
+            <button class="film__play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Watch the app run</span></button>
+            <div class="film__end" hidden>
+              <p>That was the real app, running on my laptop.</p>
+              <div class="film__endlinks"><button class="btn btn--accent btn--small film__replay" type="button">Watch again</button><a class="btn btn--small" href="https://harshtripathi7355.github.io/AQI-Trust-Index/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a13.5 13.5 0 0 0 0 18 13.5 13.5 0 0 0 0-18M3 12h18"/></svg>Live site</a><a class="btn btn--small" href="https://github.com/Harshtripathi7355/AQI-Trust-Index"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Code</a></div>
+            </div>
+          </div>
+          <figcaption class="film__cap">The real dashboard, recorded on my laptop. The project also has a live website.</figcaption>
+        </figure></div>
     <div class="container"><figure class="figure">
   <h2>A sensor that got stuck</h2>
   <p class="figure__lead">In August 2024 the Pusa sensor showed 43.9 for 67 hours. Other sensors in the city kept changing.</p>
@@ -56,26 +75,28 @@
   <script type="application/json" id="pusa">{"pusa":[5.5,35.9,83.0,106.0,27.1,null,null,0.6,34.0,66.0,91.3,80.9,50.3,8.8,5.9,5.5,27.1,11.9,4.5,null,null,2.6,6.3,26.6,10.1,10.4,13.1,9.9,2.2,1.0,3.2,11.1,8.7,17.1,31.8,44.2,36.3,32.1,46.4,44.3,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,43.9,25.0,23.8,62.7,64.4,45.2,36.9,22.1,34.0,34.7,30.7,28.9,30.9,29.4,28.3,23.8,25.9,24.2,22.4,22.8,25.2,25.9,26.0,29.8,28.6,48.2,58.1,60.9,60.1,49.0,31.7,46.0,43.1,27.4,28.5,25.7,25.4,23.9,29.7],"city":[22.0,11.7,11.0,17.5,20.0,21.5,21.1,22.0,20.8,20.1,18.9,16.8,13.8,12.0,10.3,12.9,14.3,13.0,15.1,17.8,23.4,23.6,25.0,25.0,26.3,26.0,27.0,26.4,13.3,11.0,12.0,15.8,20.4,19.5,20.7,22.0,22.2,23.0,22.2,21.9,21.8,21.0,16.3,16.8,20.5,24.0,25.8,26.6,27.4,24.5,21.4,16.4,12.0,9.0,9.5,9.5,14.0,17.4,18.0,19.1,27.0,33.0,32.3,26.6,19.1,19.9,24.8,33.0,39.8,43.8,45.5,52.0,56.0,54.3,51.1,48.8,50.9,51.1,56.1,58.8,56.0,42.0,33.3,29.6,31.8,27.4,28.4,31.3,33.0,38.8,34.3,36.0,40.5,44.0,44.0,45.0,38.5,34.0,31.0,30.0,34.8,34.9,34.8,41.1,45.0,45.1,45.5,39.0,34.7,29.2,27.9,25.0,28.0,31.0,34.0,38.3,47.8,55.0,53.0,51.0,46.9,45.7,43.0,39.9,41.0,38.9,37.0,39.8,40.6,41.0,40.3,39.0,37.9,38.5,39.0,34.8,35.0,34.2,33.4,36.0,45.7,51.0,52.0,46.0]}</script>
 </figure></div>
     <div class="container story">
-      <section><h2>The problem</h2><div><p class="big">Air-quality numbers come from machines, and machines break. A stuck sensor keeps sending numbers that look normal, so nobody notices.</p></div></section>
-      <section><h2>How it works</h2><ol class="steps"><li class="reveal" style="--i:0"><h3>Load</h3><p>Three years of readings from Delhi NCR are loaded with Spark.</p></li><li class="reveal" style="--i:1"><h3>Check</h3><p>Great Expectations stops the load if the data looks broken.</p></li><li class="reveal" style="--i:2"><h3>Find</h3><p>Rules look for stuck values, impossible values, gaps and slow drift.</p></li><li class="reveal" style="--i:3"><h3>Explain</h3><p>Every mark says which rule caught it and why.</p></li></ol></section>
-      <section><h2>Results</h2><ul class="results"><li class="reveal" style="--i:0"><b data-count="93.4">93.4 million</b><span>readings processed</span></li><li class="reveal" style="--i:1"><b data-count="62">62</b><span>stations in Delhi NCR</span></li><li class="reveal" style="--i:2"><b data-count="9">9</b><span>rules for finding faults</span></li></ul></section>
-      <section><h2>What I learned</h2><div><p>The time label was wrong. The data said UTC, but the sun was strongest at 12, so it was already Indian time. Changing it would have put about 23% of readings on the wrong day.</p><p>Some stations send one value for a whole hour. That is normal, so the stuck-sensor rule has to know each station.</p></div></section>
-      <section><h2>What it cannot do yet</h2><div><p>The trust score and the AQI comparison are built but have not run on all the data yet. There is no official list of broken sensors to check my results against.</p></div></section>
+      <section><h2>The problem</h2><div><p class="big">Air-quality numbers come from machines, and machines break. A stuck sensor keeps sending numbers that look normal, so nobody notices, and the city’s AQI is built on them.</p></div></section>
+      <section><h2>The pipeline, step by step</h2><ol class="steps"><li class="reveal" style="--i:0"><span class="steps__n" aria-hidden="true">1</span><h3>Load</h3><p>Three years of readings from 62 stations in Delhi NCR are loaded with Spark into Delta tables.</p></li><li class="reveal" style="--i:1"><span class="steps__n" aria-hidden="true">2</span><h3>Check</h3><p>A Great Expectations contract stops the load if the data looks broken.</p></li><li class="reveal" style="--i:2"><span class="steps__n" aria-hidden="true">3</span><h3>Find</h3><p>Nine rules look for stuck values, impossible values, sudden spikes, gaps and slow drift.</p></li><li class="reveal" style="--i:3"><span class="steps__n" aria-hidden="true">4</span><h3>Score</h3><p>Every station gets a trust score, and the AQI is worked out again from trusted readings only.</p></li></ol></section>
+      <section><h2>Results</h2><ul class="results"><li class="reveal" style="--i:0"><b data-count="262,167">262,167</b><span>readings flagged, about 0.28% of all</span></li><li class="reveal" style="--i:1"><b>1,539 to 37</b><span>days that got a better AQI label, against a worse one</span></li><li class="reveal" style="--i:2"><b data-count="75">75</b><span>automatic tests, all passing</span></li></ul></section>
+      <section><h2>What I learned</h2><div class="prose"><p>The time label was wrong. The data said UTC, but it was already Indian time. Changing it would have put about 23% of readings on the wrong day.</p><p>Most broken readings are too high, not too low, so they do not cancel out. The raw AQI looks a little worse than the air really was.</p></div></section>
+      <section><h2>What it cannot do</h2><div class="prose"><p>The blind check was labelled by an AI model, not by a person, so it catches clear mistakes but cannot prove a rule is right. Two slow-drift rules could not be checked this way.</p></div></section>
     </div>
-    <div class="container"><a class="next" href="../fedguard/"><span><span>Next project</span><b>FedGuard</b></span><span class="card__go" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="container"><a class="next" href="../delhi-bus/"><span><span>Next project</span><b>Delhi Bus Reliability</b></span><span class="next__go" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </article>
 </main>
 <footer id="contact" class="foot">
   <div class="container">
     <div class="contact">
-      <h2>Let’s talk about data</h2>
-      <p class="contact__line">If you need a data engineer, write to me.</p>
+      <div class="contact__top">
+        <h2>Let’s build something with data</h2>
+        <p class="contact__line">I am finishing my B.Tech in May 2027 and looking for data engineering work. Write to me.</p>
+      </div>
       <div class="contact__row">
         <a class="contact__mail" href="mailto:harshtripathi02325@gmail.com">harshtripathi02325@gmail.com</a>
         <button class="btn btn--glass copy" type="button" data-copy="harshtripathi02325@gmail.com" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy email</span></button>
       </div>
       <p class="contact__links"><a class="btn btn--glass" href="https://github.com/Harshtripathi7355"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a><a class="btn btn--glass" href="https://www.linkedin.com/in/harsh-tripathi-49b869360/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>LinkedIn</a><a class="btn btn--glass" href="../../resume/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Resume</a></p>
-      <p class="contact__src">Data: bus positions from Delhi Transport Stack. Crop prices from Agmarknet, via data.gov.in. Air readings from CPCB, via the <a href="https://github.com/Vonter/india-cpcb-aqi">india-cpcb-aqi</a> dataset (ODbL).</p>
+      <p class="contact__src">Data: bus positions from Delhi Transport Stack. Crop prices from Agmarknet, via data.gov.in. Air readings from CPCB, via the <a href="https://github.com/Vonter/india-cpcb-aqi">india-cpcb-aqi</a> dataset (ODbL). Map tiles in the app recordings © OpenStreetMap contributors, © CARTO.</p>
       <p class="contact__name" aria-hidden="true">Harsh Tripathi</p>
     </div>
   </div>

@@ -1,0 +1,31 @@
+import {start} from './rec.mjs';
+const A=await start('bus','http://localhost:8602');const {p,idle,rect}=A;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const allRects=sel=>p.evaluate(sel=>[...document.querySelectorAll(sel)].map(e=>{const b=e.getBoundingClientRect();return {x:Math.round(b.x+scrollX),y:Math.round(b.y+scrollY),w:Math.round(b.width),h:Math.round(b.height),t:e.innerText.slice(0,80)}}).filter(r=>r.w>0),sel);
+await idle(5000);
+const tabs=await allRects('[role="tab"]');
+const rc=tabs.find(t=>t.t.startsWith('Route report'));await p.mouse.click(rc.x+rc.w/2,rc.y+rc.h/2);await idle(4000);
+await A.shot();
+const m=await allRects('[data-testid="stMetric"]');
+A.wait(400);
+A.note({x:m[0].x,y:m[0].y,w:m[3].x+m[3].w-m[0].x,h:m[0].h},'The whole city in four numbers','The project watched every cluster bus in Delhi through its GPS. It measured over 7 million gaps between one bus and the next on the same road.');
+const s=await rect('[data-testid="stSelectbox"]','Route');const box={x:s.x,y:s.y+28,w:s.w,h:40};
+A.click(box,{fx:0.8});await p.mouse.click(box.x+box.w*0.8,box.y+20);await sleep(800);
+await p.keyboard.type('764',{delay:80});await sleep(900);A.type(box,'764');await A.shot(false);
+const opts=await p.evaluate(()=>[...document.querySelectorAll('[role="option"]')].map(e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,t:e.innerText}}));console.log(opts.map(o=>o.t));
+const o=opts.find(o=>/764\s*UP|764UP/i.test(o.t))||opts[0];
+A.click(o,{fx:0.3});await p.mouse.click(o.x+o.w*0.3,o.y+o.h/2);await idle(5000);await sleep(3000);await A.shot();
+const m2=(await allRects('[data-testid="stMetric"]')).slice(4);console.log(m2);
+A.note(m2[0],'Best time to catch this bus','Each time of day gets a score out of 100. A higher score means buses come at steady, even gaps, so you wait less.');
+A.note(m2[2],'The longest typical wait','At its worst time of day, this is how long a person who walks up to the stop usually waits.');
+const charts=await allRects('[data-testid="stVegaLiteChart"],[data-testid="stArrowVegaLiteChart"],[data-testid="stPlotlyChart"]');console.log('charts',charts);
+const decks=await allRects('[data-testid="stDeckGlJsonChart"]');console.log('decks',decks);
+const subs=await allRects('[data-testid="stHeading"], h3');console.log(subs.map(s=>[s.t,s.y]));
+A.meta={charts,decks,subs};
+const lc=charts[0];if(lc){A.scroll(lc.y-220);A.note(lc,'Where on the road you wait','Left is the start of the route, right is the end. Each line is a time of day. Where a line goes up, people at those stops wait longer.');}
+const dk=decks[0];if(dk){A.scroll(dk.y-160);A.note(dk,'The real path of the bus','This line is drawn from where the buses actually drove, checked against the official route. It runs about 40 km across Delhi.');}
+A.scroll(0);
+const lb=tabs.find(t=>t.t.startsWith('Leaderboard'));A.click(lb);await p.mouse.click(lb.x+lb.w/2,lb.y+lb.h/2);await idle(4000);await sleep(1500);await A.shot();
+const df=await allRects('[data-testid="stDataFrame"]');console.log('df',df);
+if(df[0])A.note({x:df[0].x,y:df[0].y-40,w:df[1]?df[1].x+df[1].w-df[0].x:df[0].w,h:df[0].h+40},'Best and worst routes','Routes are ranked for the evening rush. Only routes seen on at least 3 days count, so one lucky evening cannot put a route on top.');
+await A.done();

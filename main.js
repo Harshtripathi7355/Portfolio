@@ -9,6 +9,10 @@
   const clock = box.querySelector('.clock__time');
   const count = box.querySelector('.clock__count b');
   const hint = box.querySelector('.clock__hint');
+  const best = box.querySelector('.peak');
+  const bestN = best.querySelector('.peak__n'), bestAt = best.querySelector('.peak__at');
+  const spark = box.querySelector('.spark');
+  const dotNow = spark.querySelector('.spark__now'), dotPeak = spark.querySelector('.spark__peak');
 
   let meta, X, Y;
   try {
@@ -30,6 +34,25 @@
   const { n, frames } = meta;
   const last = frames - 1;
   const SPEED = 3.2; // recorded steps per second
+  let peak = 0, flashed = 0;
+  const top = Math.max(...meta.onRoad);
+  const at = (i) => { const m = 15 * 60 + 10 + Math.floor((i * meta.stepSec) / 60); return `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'AM' : 'PM'}`; };
+  const sx = (i) => (i / last) * 200, sy = (v) => 44 - (v / top) * 40;
+  // the record only moves up: a new busiest moment replaces the old one
+  const record = (i) => {
+    const v = meta.onRoad[i];
+    dotNow.setAttribute('cx', sx(i)); dotNow.setAttribute('cy', sy(v));
+    if (v <= peak) return;
+    peak = v;
+    bestN.textContent = v.toLocaleString('en-IN'); bestAt.textContent = at(i);
+    dotPeak.setAttribute('cx', sx(i)); dotPeak.setAttribute('cy', sy(v));
+    const now = performance.now();
+    if (now - flashed > 1400 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      flashed = now;
+      best.classList.remove('is-new'); void best.offsetWidth; best.classList.add('is-new');
+    }
+  };
+  const restart = () => { peak = 0; };
   let t = 70, playing = false, held = false, visible = true, raf = 0, prev = 0, size = 0, dpr = 1, color = '';
 
   const readColor = () => { color = getComputedStyle(canvas).color; };
@@ -64,7 +87,7 @@
 
     const min = 15 * 60 + 10 + Math.floor((t * meta.stepSec) / 60);
     const label = `${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, '0')}`;
-    const on = meta.onRoad[Math.round(t)].toLocaleString('en-IN');
+    const on = meta.onRoad[Math.floor(t)].toLocaleString('en-IN');
     if (clock.dataset.at !== label) {
       clock.dataset.at = label;
       // one fixed-width cell per character, so the time does not wobble as it runs
@@ -72,6 +95,7 @@
       clock.replaceChildren(...[...label].map((ch) => cell(ch, ch === ':' ? 'colon' : 'digit')), cell(min < 720 ? ' AM' : ' PM', 'half'));
       count.textContent = on;
     }
+    record(Math.floor(t));
   };
 
   const loop = (now) => {
@@ -79,7 +103,7 @@
     if (!playing || held || !visible || document.hidden) { prev = 0; return; }
     if (prev) t += (Math.min(now - prev, 100) / 1000) * SPEED;
     prev = now;
-    if (t >= last) t = 0;
+    if (t >= last) { t = 0; restart(); }
     draw();
     raf = requestAnimationFrame(loop);
   };
@@ -87,7 +111,7 @@
   const setPlaying = (on) => {
     playing = on;
     clock.setAttribute('aria-label', on ? 'Pause the buses' : 'Run the buses');
-    hint.textContent = on ? 'Click the time to stop. Drag the map to change it.' : 'Stopped. Click the time to run.';
+    hint.textContent = on ? 'Click the time to stop. Drag the map to move through the day.' : 'Stopped. Click the time to run again.';
     wake();
   };
 
@@ -122,6 +146,7 @@
 
   readColor();
   box.hidden = false;
+  for (let i = 0; i < t; i++) record(i); // the record so far, since the recording began at 3:10 PM
   resize();
   setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 })();
