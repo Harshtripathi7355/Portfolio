@@ -8,6 +8,7 @@ ON_ROAD = json.loads((ROOT / 'data/buses.json').read_text())['onRoad'][70]
 MAIL = 'harshtripathi02325@gmail.com'
 GITHUB = 'https://github.com/Harshtripathi7355'
 LINKEDIN = 'https://www.linkedin.com/in/harsh-tripathi-49b869360/'
+ICONS = json.loads((ROOT / 'tools/icons.json').read_text())
 
 # ---------- charts ----------
 
@@ -141,6 +142,19 @@ PROJECTS = [
 TOGGLE = '''<button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden><span class="theme__knob"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button>'''
 CODE = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>'
 
+def svg(d, **kw):
+    return f'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+COPY = svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')
+LINKED = svg('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>')
+DOC = svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>')
+ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+def count(v):
+    """Numbers that can count up: one number, then words. Anything else is shown as it is."""
+    import re
+    m = re.fullmatch(r'([\d,]*\.?\d+)(\D*)', v)
+    return f'<b data-count="{m[1]}">{v}</b>' if m else f'<b>{v}</b>'
+
 def page(title, desc, main, up=''):
     home = up or './'
     return f'''<!DOCTYPE html>
@@ -166,39 +180,60 @@ def page(title, desc, main, up=''):
     <nav aria-label="Primary">
       <ul class="nav__links">
         <li><a href="{up and home}#projects">Projects</a></li>
+        <li><a href="{up and home}#stack">Tools</a></li>
         <li><a href="{up and home}#about">About</a></li>
-        <li><a href="{up}resume/">Resume</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    {TOGGLE}
+    <div class="nav__end">{TOGGLE}<a class="btn btn--small" href="{up}resume/">Resume</a></div>
   </div>
 </header>
 <main id="main">
 {main}
 </main>
-<footer id="contact" class="contact">
+<footer id="contact" class="foot">
   <div class="container">
-    <h2>Let’s talk about data</h2>
-    <p class="contact__line">If you need a data engineer, write to me.</p>
-    <a class="contact__mail" href="mailto:{MAIL}">{MAIL}</a>
-    <p class="contact__links"><a href="{GITHUB}">GitHub</a><a href="{LINKEDIN}">LinkedIn</a><a href="{up}resume/">Resume</a></p>
-    <p class="contact__src">Data: bus positions from Delhi Transport Stack. Crop prices from Agmarknet, via data.gov.in. Air readings from CPCB, via the <a href="https://github.com/Vonter/india-cpcb-aqi">india-cpcb-aqi</a> dataset (ODbL).</p>
+    <div class="contact">
+      <h2>Let’s talk about data</h2>
+      <p class="contact__line">If you need a data engineer, write to me.</p>
+      <div class="contact__row">
+        <a class="contact__mail" href="mailto:{MAIL}">{MAIL}</a>
+        <button class="btn btn--glass copy" type="button" data-copy="{MAIL}" hidden>{COPY}<span>Copy email</span></button>
+      </div>
+      <p class="contact__links"><a class="btn btn--glass" href="{GITHUB}">{CODE}GitHub</a><a class="btn btn--glass" href="{LINKEDIN}">{LINKED}LinkedIn</a><a class="btn btn--glass" href="{up}resume/">{DOC}Resume</a></p>
+      <p class="contact__src">Data: bus positions from Delhi Transport Stack. Crop prices from Agmarknet, via data.gov.in. Air readings from CPCB, via the <a href="https://github.com/Vonter/india-cpcb-aqi">india-cpcb-aqi</a> dataset (ODbL).</p>
+      <p class="contact__name" aria-hidden="true">Harsh Tripathi</p>
+    </div>
   </div>
 </footer>
 </body>
 </html>
 '''
 
-def card(p):
-    return f'''      <article class="card">
+def card(p, i):
+    tags = ''.join(f'<li>{t}</li>' for t in p['tools'][:4])
+    return f'''      <article class="card reveal{" card--wide" if i in (0, 3) else ""}" style="--i:{i % 2}">
+        <div class="card__top"><p class="card__kind">{p["kind"]}</p><span class="card__go" aria-hidden="true">{ARROW}</span></div>
         <div class="card__pic"><div class="card__chart">{p["card"]}</div><p class="card__note">{p["note"]}</p></div>
-        <p class="card__kind">{p["kind"]}</p>
         <h3><a href="projects/{p["slug"]}/">{p["name"]}</a></h3>
         <p class="card__line">{p["line"]}</p>
-        <p class="card__tools">{", ".join(p["tools"][:4])}</p>
-        <p class="card__go"><span class="card__open" aria-hidden="true">Open project</span><a class="card__code" href="{p["repo"]}" aria-label="{p["name"]} code on GitHub">{CODE}Code</a></p>
+        <div class="card__foot"><ul class="tags" aria-label="Tools">{tags}</ul><a class="card__code" href="{p["repo"]}" aria-label="{p["name"]} code on GitHub">{CODE}Code</a></div>
       </article>'''
+
+STACK = [
+    ('Collect', 'Get the data in, on time.', [('python', 'Python'), ('apachekafka', 'Kafka'), ('apacheairflow', 'Airflow')]),
+    ('Process', 'Clean it, join it, shape it.', [('apachespark', 'Spark'), ('dbt', 'dbt'), ('pandas', 'Pandas')]),
+    ('Store', 'Keep it fast to read.', [('delta', 'Delta Lake'), ('duckdb', 'DuckDB'), ('apacheparquet', 'Parquet')]),
+    ('Ship', 'Test it, run it, show it.', [('docker', 'Docker'), ('githubactions', 'GitHub Actions'), ('streamlit', 'Streamlit')]),
+]
+def stage(i, name, line, tools):
+    tiles = ''.join(f'<li class="tool" style="--brand:var(--brand-{slug})"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="{ICONS[slug]}"/></svg><span>{label}</span></li>' for slug, label in tools)
+    return f'''        <li class="stage reveal" style="--i:{i}">
+          <h3><span class="stage__n">{i + 1}</span>{name}</h3>
+          <p>{line}</p>
+          <ul class="tools">{tiles}</ul>
+        </li>'''
+STAGES = '\n'.join(stage(i, *x) for i, x in enumerate(STACK))
 
 HOME = f'''  <section class="hero">
     <div class="map"><div class="map__roads" role="img" aria-label="Map of Delhi’s roads, drawn only from bus GPS positions"></div><canvas aria-hidden="true"></canvas></div>
@@ -218,46 +253,59 @@ HOME = f'''  <section class="hero">
     </div>
   </section>
 
+  <section class="numbers" aria-label="Some numbers from my projects">
+    <ul class="container numbers__in">
+      <li class="reveal" style="--i:0">{count("93.4M")}<span>air readings checked</span></li>
+      <li class="reveal" style="--i:1">{count("3.84M")}<span>crop price rows cleaned</span></li>
+      <li class="reveal" style="--i:2">{count("693,013")}<span>gaps between buses measured</span></li>
+      <li class="reveal" style="--i:3">{count("207")}<span>privacy test runs</span></li>
+    </ul>
+  </section>
+
   <section id="projects" class="projects">
     <div class="container">
-      <div class="head">
+      <div class="head reveal">
         <h2>Projects</h2>
         <p>Four projects, all built on real data. Open one to see the problem, how it works and what I found.</p>
       </div>
       <div class="cards">
-{chr(10).join(card(p) for p in PROJECTS)}
+{chr(10).join(card(p, i) for i, p in enumerate(PROJECTS))}
       </div>
+    </div>
+  </section>
+
+  <section id="stack" class="stack">
+    <div class="container">
+      <div class="head reveal">
+        <h2>My tools</h2>
+        <p>Data goes through four steps. These are the tools I use for each one.</p>
+      </div>
+      <ol class="stages">
+{STAGES}
+      </ol>
     </div>
   </section>
 
   <section id="about" class="about">
     <div class="container about__in">
-      <div class="about__me">
+      <div class="about__me reveal">
         <h2>About me</h2>
         <p>I am a final-year computer science student. I like taking messy public data and turning it into something people can trust and use.</p>
-        <dl>
-          <div><dt>Degree</dt><dd>B.Tech, Computer Science, CGPA 7.81</dd></div>
-          <div><dt>College</dt><dd>Ajay Kumar Garg Engineering College, Ghaziabad</dd></div>
-          <div><dt>Years</dt><dd>October 2023 to May 2027</dd></div>
-          <div><dt>Courses</dt><dd>Python Programming (Infosys), Full-Stack Web Development (Udemy), Artificial Intelligence (PBEL)</dd></div>
-        </dl>
+        <p>Every project here starts with the raw data. I check it first, then build, and I write down what still does not work.</p>
       </div>
-      <div class="about__skills">
-        <h2>What I work with</h2>
-        <ul>
-          <li><h3>Moving data</h3><p>Kafka, Spark, Airflow, GitHub Actions</p></li>
-          <li><h3>Storing data</h3><p>DuckDB, Delta Lake, Parquet</p></li>
-          <li><h3>Shaping data</h3><p>SQL, Python, dbt, Pandas</p></li>
-          <li><h3>Checking data</h3><p>Great Expectations, dbt tests, pytest</p></li>
-          <li><h3>Running it</h3><p>Docker, Prometheus, Streamlit, Git</p></li>
-        </ul>
-      </div>
+      <dl class="profile reveal" style="--i:1">
+        <div><dt>Degree</dt><dd>B.Tech, Computer Science, CGPA 7.81</dd></div>
+        <div><dt>College</dt><dd>Ajay Kumar Garg Engineering College, Ghaziabad</dd></div>
+        <div><dt>Years</dt><dd>October 2023 to May 2027</dd></div>
+        <div><dt>Based in</dt><dd>Delhi, India</dd></div>
+        <div><dt>Courses</dt><dd>Python Programming (Infosys), Full-Stack Web Development (Udemy), Artificial Intelligence (PBEL)</dd></div>
+      </dl>
     </div>
   </section>'''
 
 def project(p, nxt):
-    steps = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in p['steps'])
-    results = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in p['results'])
+    steps = ''.join(f'<li class="reveal" style="--i:{i}"><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(p['steps']))
+    results = ''.join(f'<li class="reveal" style="--i:{i}">{count(a)}<span>{b}</span></li>' for i, (a, b) in enumerate(p['results']))
     learned = ''.join(f'<p>{x}</p>' for x in p['learned'])
     return f'''  <article class="project">
     <header class="container project__top">
@@ -267,7 +315,7 @@ def project(p, nxt):
         <p class="project__line">{p["line"]}</p>
         <a class="btn btn--primary" href="{p["repo"]}">{CODE}View code on GitHub</a>
       </div>
-      <dl class="facts">
+      <dl class="facts profile">
         <div><dt>Type</dt><dd>{p["kind"]}</dd></div>
         <div><dt>Year</dt><dd>{p["year"]}</dd></div>
         <div><dt>Made by</dt><dd>{p["team"]}</dd></div>
@@ -283,7 +331,7 @@ def project(p, nxt):
       <section><h2>What I learned</h2><div>{learned}</div></section>
       <section><h2>What it cannot do yet</h2><div><p>{p["limits"]}</p></div></section>
     </div>
-    <a class="next" href="../{nxt["slug"]}/"><span class="container"><span>Next project</span><b>{nxt["name"]}</b></span></a>
+    <div class="container"><a class="next" href="../{nxt["slug"]}/"><span><span>Next project</span><b>{nxt["name"]}</b></span><span class="card__go" aria-hidden="true">{ARROW}</span></a></div>
   </article>'''
 
 def write(path, text):

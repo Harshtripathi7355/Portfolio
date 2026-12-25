@@ -171,3 +171,73 @@
   });
   plot.addEventListener('pointerleave', () => { line.hidden = true; out.textContent = rest; });
 })();
+
+// 4. Small touches, each skipped when its element is absent.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Count a number up once, keeping its format (commas, decimals and the words after it).
+  const countUp = (el) => {
+    const raw = el.dataset.count, end = parseFloat(raw.replace(/,/g, '')), rest = el.textContent.slice(raw.length);
+    const dec = (raw.split('.')[1] || '').length, comma = raw.includes(',');
+    const fmt = (v) => (comma ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec)) + rest;
+    const t0 = performance.now(), dur = 1100;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = fmt(end * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  // Reveal once, the first time each thing comes into view.
+  const items = document.querySelectorAll('.reveal');
+  if (still || !('IntersectionObserver' in window)) items.forEach((el) => el.classList.add('is-in'));
+  else {
+    const io = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => io.observe(el));
+  }
+
+  // A soft light that follows the pointer over a project card.
+  document.querySelectorAll('.card').forEach((card) => card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
+
+  // Mark the nav link of the section on screen.
+  const links = [...document.querySelectorAll('.nav__links a')].filter((a) => a.hash && document.querySelector(a.hash) && a.pathname === location.pathname);
+  if (links.length && 'IntersectionObserver' in window) {
+    const seen = new Map();
+    const spy = new IntersectionObserver((list) => {
+      list.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+      const on = links.find((a) => seen.get(a.hash.slice(1)));
+      links.forEach((a) => (a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach((a) => spy.observe(document.querySelector(a.hash)));
+  }
+
+  // Copy the email address.
+  document.querySelectorAll('.copy').forEach((btn) => {
+    btn.hidden = false;
+    const label = btn.querySelector('span'), text = label.textContent;
+    const old = () => {  // for browsers that refuse the clipboard API
+      const t = Object.assign(document.createElement('textarea'), { value: btn.dataset.copy });
+      document.body.append(t); t.select();
+      const ok = document.execCommand('copy'); t.remove();
+      if (!ok) throw new Error('copy');
+    };
+    btn.addEventListener('click', async () => {
+      try {
+        try { await navigator.clipboard.writeText(btn.dataset.copy); } catch { old(); }
+        label.textContent = 'Copied'; btn.classList.add('is-done');
+      } catch { label.textContent = 'Could not copy'; }
+      setTimeout(() => { label.textContent = text; btn.classList.remove('is-done'); }, 1800);
+    });
+  });
+})();

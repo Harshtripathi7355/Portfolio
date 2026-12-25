@@ -21,12 +21,12 @@
     <nav aria-label="Primary">
       <ul class="nav__links">
         <li><a href="../../#projects">Projects</a></li>
+        <li><a href="../../#stack">Tools</a></li>
         <li><a href="../../#about">About</a></li>
-        <li><a href="../../resume/">Resume</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden><span class="theme__knob"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button>
+    <div class="nav__end"><button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden><span class="theme__knob"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button><a class="btn btn--small" href="../../resume/">Resume</a></div>
   </div>
 </header>
 <main id="main">
@@ -38,7 +38,7 @@
         <p class="project__line">Shows farmers which nearby market pays more for their crop.</p>
         <a class="btn btn--primary" href="https://github.com/Harshtripathi7355/mandi-pulse"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>View code on GitHub</a>
       </div>
-      <dl class="facts">
+      <dl class="facts profile">
         <div><dt>Type</dt><dd>Crop price pipeline</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
         <div><dt>Made by</dt><dd>Harsh</dd></div>
@@ -58,21 +58,27 @@
 </figure></div>
     <div class="container story">
       <section><h2>The problem</h2><div><p class="big">The government shares crop prices from markets (mandis) every day, but the daily feed does not keep old prices. The same market is also spelled in many ways, so prices are hard to compare.</p></div></section>
-      <section><h2>How it works</h2><ol class="steps"><li><h3>Save</h3><p>A script saves the day’s prices twice a day. Older prices back to January 2024 are loaded too.</p></li><li><h3>Match</h3><p>Different spellings of one market are joined. A person checks the unsure ones.</p></li><li><h3>Clean</h3><p>Wrong rows, like a price of zero, go to a separate table with the reason.</p></li><li><h3>Compare</h3><p>For each crop, it finds a better price within 50 km and takes away the transport cost.</p></li></ol></section>
-      <section><h2>Results</h2><ul class="results"><li><b>3.84 million</b><span>price rows processed</span></li><li><b>7,309 to 4,223</b><span>market names, after joining spellings</span></li><li><b>97.8%</b><span>of automatic name matches were right, in a test of 200 pairs</span></li></ul></section>
+      <section><h2>How it works</h2><ol class="steps"><li class="reveal" style="--i:0"><h3>Save</h3><p>A script saves the day’s prices twice a day. Older prices back to January 2024 are loaded too.</p></li><li class="reveal" style="--i:1"><h3>Match</h3><p>Different spellings of one market are joined. A person checks the unsure ones.</p></li><li class="reveal" style="--i:2"><h3>Clean</h3><p>Wrong rows, like a price of zero, go to a separate table with the reason.</p></li><li class="reveal" style="--i:3"><h3>Compare</h3><p>For each crop, it finds a better price within 50 km and takes away the transport cost.</p></li></ol></section>
+      <section><h2>Results</h2><ul class="results"><li class="reveal" style="--i:0"><b data-count="3.84">3.84 million</b><span>price rows processed</span></li><li class="reveal" style="--i:1"><b>7,309 to 4,223</b><span>market names, after joining spellings</span></li><li class="reveal" style="--i:2"><b data-count="97.8">97.8%</b><span>of automatic name matches were right, in a test of 200 pairs</span></li></ul></section>
       <section><h2>What I learned</h2><div><p>Do not delete bad data. 15,938 wrong rows are kept aside, so anyone can check why they were removed.</p><p>The price service blocks computers outside India, so the script that saves prices runs on a computer here.</p></div></section>
       <section><h2>What it cannot do yet</h2><div><p>Transport cost is an estimate of ₹0.70 per quintal per km. Loading and market fees are not included, and some market locations are approximate.</p></div></section>
     </div>
-    <a class="next" href="../airtrust/"><span class="container"><span>Next project</span><b>AirTrust</b></span></a>
+    <div class="container"><a class="next" href="../airtrust/"><span><span>Next project</span><b>AirTrust</b></span><span class="card__go" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </article>
 </main>
-<footer id="contact" class="contact">
+<footer id="contact" class="foot">
   <div class="container">
-    <h2>Let’s talk about data</h2>
-    <p class="contact__line">If you need a data engineer, write to me.</p>
-    <a class="contact__mail" href="mailto:harshtripathi02325@gmail.com">harshtripathi02325@gmail.com</a>
-    <p class="contact__links"><a href="https://github.com/Harshtripathi7355">GitHub</a><a href="https://www.linkedin.com/in/harsh-tripathi-49b869360/">LinkedIn</a><a href="../../resume/">Resume</a></p>
-    <p class="contact__src">Data: bus positions from Delhi Transport Stack. Crop prices from Agmarknet, via data.gov.in. Air readings from CPCB, via the <a href="https://github.com/Vonter/india-cpcb-aqi">india-cpcb-aqi</a> dataset (ODbL).</p>
+    <div class="contact">
+      <h2>Let’s talk about data</h2>
+      <p class="contact__line">If you need a data engineer, write to me.</p>
+      <div class="contact__row">
+        <a class="contact__mail" href="mailto:harshtripathi02325@gmail.com">harshtripathi02325@gmail.com</a>
+        <button class="btn btn--glass copy" type="button" data-copy="harshtripathi02325@gmail.com" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy email</span></button>
+      </div>
+      <p class="contact__links"><a class="btn btn--glass" href="https://github.com/Harshtripathi7355"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a><a class="btn btn--glass" href="https://www.linkedin.com/in/harsh-tripathi-49b869360/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>LinkedIn</a><a class="btn btn--glass" href="../../resume/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Resume</a></p>
+      <p class="contact__src">Data: bus positions from Delhi Transport Stack. Crop prices from Agmarknet, via data.gov.in. Air readings from CPCB, via the <a href="https://github.com/Vonter/india-cpcb-aqi">india-cpcb-aqi</a> dataset (ODbL).</p>
+      <p class="contact__name" aria-hidden="true">Harsh Tripathi</p>
+    </div>
   </div>
 </footer>
 </body>

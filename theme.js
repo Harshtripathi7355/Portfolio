@@ -1,4 +1,5 @@
 // Runs in <head>: a saved choice wins, otherwise the browser's own setting does.
+document.documentElement.classList.add('js');
 (() => {
   const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
   let saved = null;
